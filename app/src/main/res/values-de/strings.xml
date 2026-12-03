@@ -8,6 +8,8 @@
     <string name="notification_channel_description">Countdown-Timer für aktive Pausen</string>
     <string name="notification_channel_alert_name">Pausen-Alarm</string>
     <string name="notification_channel_alert_description">Benachrichtigung wenn es Zeit für eine Pause ist</string>
+    <string name="notification_channel_expired_name">Timer abgelaufen</string>
+    <string name="notification_channel_expired_description">Wird angezeigt, wenn der Pausen-Timer abläuft. Ton und Vibration folgen den App-Einstellungen.</string>
     <string name="notification_text_running">Nächste Pause in %1$s</string>
     <string name="notification_text_expired">Zeit für eine Pause!</string>
     <string name="exercise_done">Geschafft!</string>

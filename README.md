@@ -13,10 +13,10 @@ Android app for regular movement breaks at the office. Set a timer, start it, an
 - Shuffle-bag exercise selection -- cycles through all enabled exercises before repeating, persisted across app restarts
 - Auto-restart after exercise confirmation (configurable -- can be disabled)
 - Foreground service with persistent notification (stays visible until manual reset)
-- Audible beep alert on timer expiry with configurable beep count (1-5) and custom notification sound support
+- Audible beep alert on timer expiry with configurable beep count (1-5) and custom notification sound support -- plays on the notification volume and respects Do Not Disturb
 - Vibration alert on timer expiry
 - Lock screen notification with screen wake-up on timer expiry
-- TTS break announcements -- exercise names read aloud via text-to-speech (localized)
+- TTS break announcements -- exercise names read aloud via text-to-speech (localized) -- follows the in-app volume and respects Do Not Disturb
 - Work schedule -- per-day start/end times, break pause with auto-pause/resume, time inheritance via link icon, weekend/off-day detection, night shift support
 - Per-day exercise mode -- optional master toggle binds a default mode (Workout / Mobility / Office) to each weekday, link-inherited from the first unlinked day; today's mode is applied automatically on app foreground, onboarding finish, schedule edits, and toggle-on
 - One-day mode override -- manually picking a mode in the exercise settings stores a transient override for today only (persisted across backgrounding and process death); cleared automatically on timer Stop, end-of-shift, or day rollover; never modifies the weekly plan

@@ -41,8 +41,20 @@ class OfficeBreakApp : Application() {
             description = getString(R.string.notification_channel_alert_description)
         }
 
+        // Silent on purpose: TimerService plays its own beep/vibration according to the
+        // in-app settings on the notification stream, so DND and volume 0 are respected.
+        val expiredChannel = NotificationChannel(
+            TIMER_EXPIRED_CHANNEL_ID,
+            getString(R.string.notification_channel_expired_name),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = getString(R.string.notification_channel_expired_description)
+            setSound(null, null)
+            enableVibration(false)
+        }
+
         getSystemService<NotificationManager>()?.createNotificationChannels(
-            listOf(timerChannel, alertChannel),
+            listOf(timerChannel, alertChannel, expiredChannel),
         )
     }
 
@@ -73,5 +85,6 @@ class OfficeBreakApp : Application() {
     companion object {
         const val CHANNEL_ID = "timer_channel"
         const val ALERT_CHANNEL_ID = "timer_alert_channel"
+        const val TIMER_EXPIRED_CHANNEL_ID = "timer_expired_channel"
     }
 }

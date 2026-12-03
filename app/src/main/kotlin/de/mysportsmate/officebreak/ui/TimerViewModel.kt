@@ -477,7 +477,7 @@ class TimerViewModel @JvmOverloads constructor(
                 val track = android.media.AudioTrack.Builder()
                     .setAudioAttributes(
                         android.media.AudioAttributes.Builder()
-                            .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                            .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_EVENT)
                             .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
                             .build(),
                     )
@@ -585,7 +585,7 @@ class TimerViewModel @JvmOverloads constructor(
                     val player = android.media.MediaPlayer().apply {
                         setAudioAttributes(
                             android.media.AudioAttributes.Builder()
-                                .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                                .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_EVENT)
                                 .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
                                 .build(),
                         )

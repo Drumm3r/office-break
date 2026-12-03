@@ -2,6 +2,13 @@
 
 All notable changes to Office Break are documented here. Newest on top.
 
+## [Unreleased]
+
+### Fixed
+
+- **Expiry alert ignored app sound settings and Do Not Disturb (#52)** — The timer-expired notification was posted on a channel with the system default sound plus `DEFAULT_ALL` and `CATEGORY_ALARM`, so it beeped/vibrated even with the in-app beep volume at 0 and passed Do Not Disturb. It now uses a new silent channel (`timer_expired_channel`, still high importance for heads-up/full-screen) and `CATEGORY_REMINDER`; the only sound is the app's own beep/custom sound. That beep, the custom sound, the settings preview and the expiry vibration now use the notification stream/usage instead of the alarm stream, so they follow the notification volume and are silenced by Do Not Disturb. The work-start reminder keeps its existing channel.
+- **TTS announcement ignored Do Not Disturb and the in-app volume (#52)** — `BreakTtsManager` set no audio attributes, so the exercise announcement played on the media stream (not muted by Do Not Disturb) at full engine volume. It now uses notification usage with `CONTENT_TYPE_SPEECH`, scales with the in-app volume slider via `KEY_PARAM_VOLUME`, and is skipped entirely when the app volume is muted / 0.
+
 ## [v0.9.0] - 2026-06-09
 
 ### Fixed

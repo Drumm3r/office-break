@@ -14,6 +14,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -294,7 +295,7 @@ class TimerService : Service() {
             PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val notification = NotificationCompat.Builder(this, OfficeBreakApp.ALERT_CHANNEL_ID)
+        val notification = NotificationCompat.Builder(this, OfficeBreakApp.TIMER_EXPIRED_CHANNEL_ID)
             .setContentTitle(localizedContext.getString(R.string.notification_title))
             .setContentText(localizedContext.getString(R.string.notification_text_expired))
             .setSmallIcon(R.drawable.ic_notification)
@@ -302,9 +303,9 @@ class TimerService : Service() {
             .setFullScreenIntent(fullScreenIntent, true)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setDefaults(Notification.DEFAULT_ALL)
+            .setSilent(true)
             .build()
 
         val manager = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
@@ -340,7 +341,7 @@ class TimerService : Service() {
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build(),
                 )
@@ -375,7 +376,19 @@ class TimerService : Service() {
             vibrator = vib
 
             val pattern = longArrayOf(0, 150, 100, 150, 100, 150)
-            vib.vibrate(VibrationEffect.createWaveform(pattern, -1))
+            val effect = VibrationEffect.createWaveform(pattern, -1)
+            // Notification usage lets Do Not Disturb suppress the vibration.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                vib.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION))
+            } else {
+                vib.vibrate(
+                    effect,
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(),
+                )
+            }
         } catch (e: Exception) {
             android.util.Log.e("TimerService", "Failed to trigger vibration", e)
         }
@@ -392,7 +405,7 @@ class TimerService : Service() {
             val player = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build(),
                 )
