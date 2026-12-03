@@ -161,9 +161,9 @@ fun TimerScreen(
         val reps = currentReps ?: repsMin
 
         LaunchedEffect(currentExercise) {
-            if (ttsEnabled && beepVolume > 0) {
+            if (ttsEnabled) {
                 val locale = LocaleHelper.resolveLocale(language)
-                ttsManager.speak("$exerciseHeadingPrefix $reps $exerciseName", locale, beepVolume / 100f)
+                ttsManager.speak("$exerciseHeadingPrefix $reps $exerciseName", locale, beepVolume)
             }
         }
 
