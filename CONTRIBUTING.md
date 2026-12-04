@@ -45,7 +45,7 @@ Examples:
 Run tests before submitting:
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew test lintFdroidDebug lintGplayDebug
 ```
 
 New features should include unit tests where practical. Tests live in

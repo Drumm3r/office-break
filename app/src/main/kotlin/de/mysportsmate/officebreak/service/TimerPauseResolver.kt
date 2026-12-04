@@ -19,6 +19,22 @@ object TimerPauseResolver {
         }
     }
 
+    /** Seconds from [now] until the next occurrence of [target], wrapping past midnight. */
+    fun secondsUntil(now: LocalTime, target: LocalTime): Long {
+        val diff = target.toSecondOfDay() - now.toSecondOfDay()
+        return (if (diff < 0) diff + SECONDS_PER_DAY else diff).toLong()
+    }
+
+    /**
+     * Wake-lock timeout when the lunch pause starts. The pause does not count down, so the
+     * timer now ends after the rest of the pause plus the remaining seconds, plus a grace margin.
+     */
+    fun pauseWakeLockTimeoutMillis(now: LocalTime, lunchEnd: LocalTime, remainingSeconds: Long): Long =
+        (secondsUntil(now, lunchEnd) + remainingSeconds) * 1000L + WAKE_LOCK_GRACE_MILLIS
+
+    const val WAKE_LOCK_GRACE_MILLIS = 60_000L
+    private const val SECONDS_PER_DAY = 24 * 60 * 60
+
     /**
      * Pure: decide what the tick loop should do given the current time and today's schedule.
      * Null schedule means no work-schedule gating.
