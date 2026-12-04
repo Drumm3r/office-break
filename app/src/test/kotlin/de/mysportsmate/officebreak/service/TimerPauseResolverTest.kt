@@ -88,4 +88,54 @@ class TimerPauseResolverTest {
         assertTrue(TimerPauseResolver.isTimeInRange(LocalTime.of(3, 0), LocalTime.of(22, 0), LocalTime.of(6, 0)))
         assertTrue(!TimerPauseResolver.isTimeInRange(LocalTime.of(12, 0), LocalTime.of(22, 0), LocalTime.of(6, 0)))
     }
+
+    @Test
+    fun `secondsUntil returns forward distance on the same day`() {
+        assertEquals(3600L, TimerPauseResolver.secondsUntil(LocalTime.of(12, 0), LocalTime.of(13, 0)))
+    }
+
+    @Test
+    fun `secondsUntil is zero when target equals now`() {
+        assertEquals(0L, TimerPauseResolver.secondsUntil(LocalTime.of(13, 0), LocalTime.of(13, 0)))
+    }
+
+    @Test
+    fun `secondsUntil wraps past midnight`() {
+        assertEquals(3600L, TimerPauseResolver.secondsUntil(LocalTime.of(23, 30), LocalTime.of(0, 30)))
+    }
+
+    @Test
+    fun `pause wake lock covers rest of pause plus remaining time plus grace`() {
+        // Issue #53: 45 min timer, 15 min left when a 1 h lunch break starts at 12:00.
+        val timeout = TimerPauseResolver.pauseWakeLockTimeoutMillis(
+            now = LocalTime.of(12, 0),
+            lunchEnd = LocalTime.of(13, 0),
+            remainingSeconds = 15 * 60L,
+        )
+        assertEquals((60 * 60L + 15 * 60L) * 1000L + TimerPauseResolver.WAKE_LOCK_GRACE_MILLIS, timeout)
+    }
+
+    @Test
+    fun `pause wake lock outlasts the original start-time wake lock`() {
+        // Timer of 45 min started at 11:30; the start-time lock would expire at 12:16.
+        val startLockEnd = LocalTime.of(11, 30).plusSeconds(45 * 60L + TimerPauseResolver.WAKE_LOCK_GRACE_MILLIS / 1000)
+        val timeout = TimerPauseResolver.pauseWakeLockTimeoutMillis(
+            now = LocalTime.of(12, 0),
+            lunchEnd = LocalTime.of(13, 0),
+            remainingSeconds = 15 * 60L,
+        )
+        val pauseLockEnd = LocalTime.of(12, 0).plusSeconds(timeout / 1000)
+        assertTrue(pauseLockEnd.isAfter(LocalTime.of(13, 15)))
+        assertTrue(pauseLockEnd.isAfter(startLockEnd))
+    }
+
+    @Test
+    fun `pause wake lock handles lunch end past midnight`() {
+        val timeout = TimerPauseResolver.pauseWakeLockTimeoutMillis(
+            now = LocalTime.of(23, 45),
+            lunchEnd = LocalTime.of(0, 15),
+            remainingSeconds = 60L,
+        )
+        assertEquals((30 * 60L + 60L) * 1000L + TimerPauseResolver.WAKE_LOCK_GRACE_MILLIS, timeout)
+    }
 }

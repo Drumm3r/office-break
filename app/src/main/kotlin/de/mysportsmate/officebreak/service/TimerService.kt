@@ -106,7 +106,7 @@ class TimerService : Service() {
         stopVibration()
         val manager = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
         manager.cancel(EXPIRED_NOTIFICATION_ID)
-        acquireWakeLock(totalSeconds)
+        acquireWakeLock(totalSeconds * 1000L + TimerPauseResolver.WAKE_LOCK_GRACE_MILLIS)
 
         val startNotification = buildNotification(localizedContext.getString(R.string.notification_text_running, formatTime(totalSeconds)))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -166,6 +166,11 @@ class TimerService : Service() {
                             writeWidgetState(WidgetTimerState.STATUS_PAUSED, remainingSeconds = remaining, totalSeconds = totalSeconds)
                             WidgetUpdater.requestUpdate(this@TimerService, WidgetTimerState.STATUS_PAUSED, remaining, totalSeconds)
                             updateNotification(localizedContext.getString(R.string.notification_text_lunch_pause))
+                            // The pause pushes the timer end back, so the start-time wake lock would
+                            // expire too early and let the CPU sleep while locked (#53).
+                            acquireWakeLock(
+                                TimerPauseResolver.pauseWakeLockTimeoutMillis(LocalTime.now(), decision.lunchEnd, remaining),
+                            )
                             while (TimerPauseResolver.decide(LocalTime.now(), activeSchedule) is TimerTickDecision.Pause) {
                                 delay(1000L)
                             }
@@ -210,6 +215,8 @@ class TimerService : Service() {
                     }
                 }
                 if (vibrationOn) triggerVibration()
+                // Countdown is done; audio and vibration hold their own system wake locks.
+                releaseWakeLock()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -488,14 +495,14 @@ class TimerService : Service() {
         screenLock.acquire(5000L)
     }
 
-    private fun acquireWakeLock(totalSeconds: Long) {
+    private fun acquireWakeLock(timeoutMillis: Long) {
         releaseWakeLock()
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = pm.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
             "OfficeBreak::TimerWakeLock",
         ).apply {
-            acquire(totalSeconds * 1000L + 60_000L)
+            acquire(timeoutMillis)
         }
     }
 
