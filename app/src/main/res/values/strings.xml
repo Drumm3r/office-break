@@ -26,6 +26,24 @@
     <string name="timer_interval_label">Break interval</string>
     <string name="timer_interval_hint">Sets how often you\'ll be reminded to take an active break. The timer repeats until you stop it.</string>
     <string name="tap_to_enter">Tap to enter</string>
+    <string name="timer_summary_format">%1$s · %2$s</string>
+    <string name="timer_summary_hours">%d h</string>
+    <string name="timer_summary_minutes">%d min</string>
+    <string name="timer_summary_hours_minutes">%1$d h %2$d min</string>
+    <string name="timer_summary_reps_single">%d reps</string>
+    <string name="timer_summary_reps_range">%1$d–%2$d reps</string>
+    <string name="timer_summary_edit_description">Edit break interval</string>
+    <string name="timer_config_collapsed">Collapsed</string>
+    <string name="timer_config_expanded">Expanded</string>
+    <string name="timer_start_description">Start timer, %s</string>
+    <plurals name="interval_hours_spoken">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="interval_minutes_spoken">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
     <string name="enter_time">Enter time</string>
     <string name="exercise_heading">Time for an active break!</string>
     <string name="reps_format">%d repetitions</string>

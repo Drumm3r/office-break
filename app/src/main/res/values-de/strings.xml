@@ -26,6 +26,24 @@
     <string name="timer_interval_label">Pausenintervall</string>
     <string name="timer_interval_hint">Legt fest, wie oft du an eine aktive Pause erinnert wirst. Der Timer wiederholt sich, bis du ihn beendest.</string>
     <string name="tap_to_enter">Antippen zum Eingeben</string>
+    <string name="timer_summary_format">%1$s · %2$s</string>
+    <string name="timer_summary_hours">%d Std.</string>
+    <string name="timer_summary_minutes">%d Min.</string>
+    <string name="timer_summary_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="timer_summary_reps_single">%d Wdh.</string>
+    <string name="timer_summary_reps_range">%1$d–%2$d Wdh.</string>
+    <string name="timer_summary_edit_description">Pausenintervall bearbeiten</string>
+    <string name="timer_config_collapsed">Eingeklappt</string>
+    <string name="timer_config_expanded">Ausgeklappt</string>
+    <string name="timer_start_description">Timer starten, %s</string>
+    <plurals name="interval_hours_spoken">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <plurals name="interval_minutes_spoken">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
     <string name="enter_time">Zeit eingeben</string>
     <string name="exercise_heading">Ab zur aktiven Pause!</string>
     <string name="reps_format">%d Wiederholungen</string>
