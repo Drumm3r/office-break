@@ -139,7 +139,7 @@ To report a security vulnerability, please see [SECURITY.md](SECURITY.md).
 
 If you find this app useful, consider buying me a coffee:
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/drumm3r)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mysportsmate)
 
 ## Also by the developer
 

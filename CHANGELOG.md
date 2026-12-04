@@ -11,6 +11,10 @@ All notable changes to Office Break are documented here. Newest on top.
 - **TTS announcement ignored Do Not Disturb and the in-app volume (#52)** — `BreakTtsManager` set no audio attributes, so the exercise announcement played on the media stream (not muted by Do Not Disturb) at full engine volume. It now uses notification usage with `CONTENT_TYPE_SPEECH`, scales with the in-app volume slider via `KEY_PARAM_VOLUME`, and is skipped entirely when the app volume is muted / 0.
 - **Alert audio and channels centralised** — Audio attributes for beep, custom sound, preview, vibration fallback and TTS now come from one place (`AlertAudio`), and notification channels are defined as data (`AlertChannels`), so a future change cannot silently miss one call site. Unit tests cover the volume mapping, the notification usage, the silent expiry channel and the unchanged existing channel IDs.
 
+### Changed
+
+- **New Ko-fi page** — The in-app donation prompt, the "Support the project" setting, the README badge and `FUNDING.yml` now point to the shared MySportsMate page (`ko-fi.com/mysportsmate`) instead of the personal one.
+
 ### Build
 
 - **Android Gradle Plugin 9.2.1 → 9.5.3** — latest stable AGP (Dependabot only offered 9.3.1).
