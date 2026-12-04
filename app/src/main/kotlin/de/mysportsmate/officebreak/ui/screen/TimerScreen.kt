@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -60,7 +58,7 @@ import de.mysportsmate.officebreak.ui.components.CountdownDisplay
 import de.mysportsmate.officebreak.ui.components.DonationPromptDialog
 import de.mysportsmate.officebreak.ui.components.DynamicIncreaseDialog
 import de.mysportsmate.officebreak.ui.components.ExerciseDialog
-import de.mysportsmate.officebreak.ui.components.TimerSetup
+import de.mysportsmate.officebreak.ui.components.IdleTimerPanel
 import de.mysportsmate.officebreak.ui.components.VolumeBar
 import de.mysportsmate.officebreak.data.ExerciseMode
 import de.mysportsmate.officebreak.data.SettingsRepository
@@ -372,42 +370,20 @@ fun TimerScreen(
                     label = "timer_content",
                 ) { state ->
                     if (state is TimerState.Idle) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(rememberScrollState()),
-                        ) {
-                            TimerSetup(
-                                hours = hours,
-                                minutes = minutes,
-                                repsMin = repsMin,
-                                repsMax = repsMax,
-                                repsLinked = repsLinked,
-                                onHoursChange = viewModel::setHours,
-                                onMinutesChange = viewModel::setMinutes,
-                                onRepsMinChange = viewModel::setRepsMin,
-                                onRepsMaxChange = viewModel::setRepsMax,
-                                onRepsLinkedChange = viewModel::setRepsLinked,
-                            )
-
-                            Spacer(modifier = Modifier.height(32.dp))
-
-                            Button(
-                                onClick = { viewModel.startTimer() },
-                                enabled = hours > 0 || minutes > 0,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 48.dp)
-                                    .height(56.dp),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.timer_start),
-                                    style = MaterialTheme.typography.titleLarge,
-                                )
-                            }
-                        }
+                        IdleTimerPanel(
+                            hours = hours,
+                            minutes = minutes,
+                            repsMin = repsMin,
+                            repsMax = repsMax,
+                            repsLinked = repsLinked,
+                            onHoursChange = viewModel::setHours,
+                            onMinutesChange = viewModel::setMinutes,
+                            onRepsMinChange = viewModel::setRepsMin,
+                            onRepsMaxChange = viewModel::setRepsMax,
+                            onRepsLinkedChange = viewModel::setRepsLinked,
+                            onStart = { viewModel.startTimer() },
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     } else if (state is TimerState.Paused) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -641,7 +617,7 @@ private fun TimerScreenIdlePreview() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    TimerSetup(
+                    IdleTimerPanel(
                         hours = SettingsRepository.DEFAULT_HOURS,
                         minutes = SettingsRepository.DEFAULT_MINUTES,
                         repsMin = SettingsRepository.DEFAULT_REPS_MIN,
@@ -652,22 +628,9 @@ private fun TimerScreenIdlePreview() {
                         onRepsMinChange = {},
                         onRepsMaxChange = {},
                         onRepsLinkedChange = {},
+                        onStart = {},
+                        modifier = Modifier.fillMaxSize(),
                     )
-
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    Button(
-                        onClick = {},
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 48.dp)
-                            .height(56.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.timer_start),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
                 }
             }
         }
