@@ -475,12 +475,7 @@ class TimerViewModel @JvmOverloads constructor(
                 }
 
                 val track = android.media.AudioTrack.Builder()
-                    .setAudioAttributes(
-                        android.media.AudioAttributes.Builder()
-                            .setUsage(android.media.AudioAttributes.USAGE_ALARM)
-                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .build(),
-                    )
+                    .setAudioAttributes(de.mysportsmate.officebreak.alert.AlertAudio.sonification())
                     .setAudioFormat(
                         android.media.AudioFormat.Builder()
                             .setSampleRate(sampleRate)
@@ -583,12 +578,7 @@ class TimerViewModel @JvmOverloads constructor(
                 try {
                     val app = getApplication<Application>()
                     val player = android.media.MediaPlayer().apply {
-                        setAudioAttributes(
-                            android.media.AudioAttributes.Builder()
-                                .setUsage(android.media.AudioAttributes.USAGE_ALARM)
-                                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                                .build(),
-                        )
+                        setAudioAttributes(de.mysportsmate.officebreak.alert.AlertAudio.sonification())
                         setDataSource(app, android.net.Uri.parse(uri))
                         prepare()
                         val vol = volume / 100f

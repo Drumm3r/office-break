@@ -5,6 +5,8 @@
     <string name="notification_channel_description">Countdown timer for movement breaks</string>
     <string name="notification_channel_alert_name">Break Alert</string>
     <string name="notification_channel_alert_description">Alerts when it\'s time for a break</string>
+    <string name="notification_channel_expired_name">Timer Expired</string>
+    <string name="notification_channel_expired_description">Shown when the break timer runs out. Sound and vibration follow the in-app settings.</string>
     <string name="notification_title">Office Break</string>
     <string name="notification_text_running">Next break in %1$s</string>
     <string name="notification_text_expired">Time for a break!</string>
