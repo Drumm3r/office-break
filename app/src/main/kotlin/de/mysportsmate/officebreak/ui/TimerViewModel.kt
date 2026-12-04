@@ -93,7 +93,7 @@ class TimerViewModel @JvmOverloads constructor(
         private const val WORK_DAY_MINUTES = 480
         private const val WORK_DAYS_FOR_INCREASE = 3
         private const val MIN_THRESHOLD = 5
-        const val KOFI_URL = "https://ko-fi.com/drumm3r"
+        const val KOFI_URL = "https://ko-fi.com/mysportsmate"
         const val IMPRINT_URL = "https://mysportsmate.de/impressum"
         const val PRIVACY_URL = "https://mysportsmate.de/datenschutz-officebreak"
     }
