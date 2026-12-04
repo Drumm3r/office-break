@@ -10,6 +10,17 @@ All notable changes to Office Break are documented here. Newest on top.
 - **TTS announcement ignored Do Not Disturb and the in-app volume (#52)** — `BreakTtsManager` set no audio attributes, so the exercise announcement played on the media stream (not muted by Do Not Disturb) at full engine volume. It now uses notification usage with `CONTENT_TYPE_SPEECH`, scales with the in-app volume slider via `KEY_PARAM_VOLUME`, and is skipped entirely when the app volume is muted / 0.
 - **Alert audio and channels centralised** — Audio attributes for beep, custom sound, preview, vibration fallback and TTS now come from one place (`AlertAudio`), and notification channels are defined as data (`AlertChannels`), so a future change cannot silently miss one call site. Unit tests cover the volume mapping, the notification usage, the silent expiry channel and the unchanged existing channel IDs.
 
+### Build
+
+- **Android Gradle Plugin 9.2.1 → 9.5.3** — latest stable AGP (Dependabot only offered 9.3.1).
+- **Gradle wrapper 9.5.0 → 9.7.0** and **`androidx.compose:compose-bom` 2026.05.01 → 2026.08.00** (from Dependabot #51).
+- **GitHub Actions** — `actions/checkout` 6.0.3 → 7.0.1, `actions/setup-java` 5.3.0 → 5.7.0, `gradle/actions/setup-gradle` 6.2.0 → 6.3.0 (from Dependabot #50).
+- **`gradle/verification-metadata.xml` rebuilt from scratch** — stale pins for replaced versions removed; regenerated via `./gradlew --write-verification-metadata sha256 assembleDebug test lintFdroidDebug lintGplayDebug assembleRelease bundleGplayRelease assembleFdroidDebugAndroidTest assembleGplayDebugAndroidTest`, covering every CI and Play-release task.
+
+### Tests
+
+- **`BackupManagerTest` no longer depends on the current date** — pinned its clock so the hardcoded stats records stay inside the 90-day rolling window.
+
 ## [v0.9.0] - 2026-06-09
 
 ### Fixed
