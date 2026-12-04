@@ -17,6 +17,9 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Build
 
+- **Kotlin plugins 2.4.0 → 2.4.21 (OB-1)** — fixes [GHSA-r937-wjx7-w2jp](https://github.com/advisories/GHSA-r937-wjx7-w2jp) (moderate) in `kotlin-gradle-plugin` (compose + serialization plugins).
+- **Dependency updates (OB-1)** — Gradle wrapper 9.7.0 → 9.9.3, `compose-bom` 2026.08.00 → 2026.09.00, `core-ktx` 1.19.1, `lifecycle` 2.11.1, `datastore-preferences` 1.3.0, `glance` 1.2.0, `kotlinx-serialization-json` 1.13.0, `mockk` 1.14.13. `compose-bom` 2026.11+ deferred (needs compileSdk 37.1 and drops `ExposedDropdownMenu`); Kotlin 2.5 left for a separate update.
+- **`gradle/verification-metadata.xml` regenerated on a cold Gradle cache** — matches what CI resolves; verified with an empty cache against every CI and Play-release task.
 - **Android Gradle Plugin 9.2.1 → 9.5.3** — latest stable AGP (Dependabot only offered 9.3.1).
 - **Gradle wrapper 9.5.0 → 9.7.0** and **`androidx.compose:compose-bom` 2026.05.01 → 2026.08.00** (from Dependabot #51).
 - **GitHub Actions** — `actions/checkout` 6.0.3 → 7.0.1, `actions/setup-java` 5.3.0 → 5.7.0, `gradle/actions/setup-gradle` 6.2.0 → 6.3.0 (from Dependabot #50).
