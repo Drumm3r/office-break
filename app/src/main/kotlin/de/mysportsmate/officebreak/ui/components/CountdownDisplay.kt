@@ -22,6 +22,15 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+
+/** Largest size of the countdown ring; the idle start button reuses it to sit exactly on the ring. */
+val COUNTDOWN_RING_MAX_SIZE = 280.dp
+
+/** Gap between the countdown ring and the stop button on the running screen. */
+val RUNNING_CONTROLS_SPACING = 48.dp
+
+/** Height of the stop button below the countdown ring on the running screen. */
+val RUNNING_STOP_BUTTON_HEIGHT = 56.dp
 @Composable
 fun CountdownDisplay(
     remainingSeconds: Long,
@@ -47,7 +56,7 @@ fun CountdownDisplay(
         },
         contentAlignment = Alignment.Center,
     ) {
-        val sizeDp = minOf(maxWidth, maxHeight, 280.dp)
+        val sizeDp = minOf(maxWidth, maxHeight, COUNTDOWN_RING_MAX_SIZE)
 
         Box(
             contentAlignment = Alignment.Center,
