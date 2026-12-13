@@ -59,6 +59,8 @@ import de.mysportsmate.officebreak.ui.components.DonationPromptDialog
 import de.mysportsmate.officebreak.ui.components.DynamicIncreaseDialog
 import de.mysportsmate.officebreak.ui.components.ExerciseDialog
 import de.mysportsmate.officebreak.ui.components.IdleTimerPanel
+import de.mysportsmate.officebreak.ui.components.RUNNING_CONTROLS_SPACING
+import de.mysportsmate.officebreak.ui.components.RUNNING_STOP_BUTTON_HEIGHT
 import de.mysportsmate.officebreak.ui.components.VolumeBar
 import de.mysportsmate.officebreak.data.ExerciseMode
 import de.mysportsmate.officebreak.data.SettingsRepository
@@ -487,7 +489,7 @@ fun TimerScreen(
                                     .fillMaxWidth(),
                             )
 
-                            Spacer(modifier = Modifier.height(48.dp))
+                            Spacer(modifier = Modifier.height(RUNNING_CONTROLS_SPACING))
 
                             OutlinedButton(
                                 onClick = { showResetDialog = true },
@@ -497,7 +499,7 @@ fun TimerScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 48.dp)
-                                    .height(56.dp),
+                                    .height(RUNNING_STOP_BUTTON_HEIGHT),
                             ) {
                                 Text(
                                     text = stringResource(R.string.timer_reset),

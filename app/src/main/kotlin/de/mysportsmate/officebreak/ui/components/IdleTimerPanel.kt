@@ -4,8 +4,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,15 +28,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -52,13 +47,12 @@ import androidx.compose.ui.unit.dp
 import de.mysportsmate.officebreak.R
 import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
 
-/** Same cap as [CountdownDisplay] so the start button turns into the countdown ring in place. */
-private val START_CIRCLE_MAX_SIZE = 280.dp
-
-/** Spacer (48dp) plus stop button (56dp) below the ring on the running screen. */
-private val RUNNING_CONTROLS_BELOW_RING = 104.dp
+/** Space the running screen reserves below the countdown ring (spacer plus stop button). */
+private val RUNNING_CONTROLS_BELOW_RING = RUNNING_CONTROLS_SPACING + RUNNING_STOP_BUTTON_HEIGHT
 
 private val HEADER_CIRCLE_MIN_GAP = 32.dp
+
+private val COLLAPSED_BOTTOM_PADDING = 24.dp
 
 /**
  * Start screen content for the idle timer: a summary card and a large round start button.
@@ -162,52 +156,46 @@ fun IdleTimerPanel(
 
 /**
  * Places [circle] exactly where the running screen draws the countdown ring (ring plus the
- * space of the stop button below it, centred), with [header] pinned to the top. Falls back to a
- * stacked, scrollable layout when the header would overlap the circle (small screens, landscape).
+ * space of the stop button below it, centred in the viewport), with [header] pinned to the top.
+ * When the header would come closer than [HEADER_CIRCLE_MIN_GAP] (small screens, landscape) the
+ * circle moves down below it and the content scrolls. Header and circle are measured in the same
+ * layout pass, so there is no intermediate frame with a wrong position.
  */
 @Composable
 private fun CollapsedLayout(
     header: @Composable () -> Unit,
     circle: @Composable (Dp) -> Unit,
 ) {
-    var headerHeightPx by remember { mutableIntStateOf(0) }
-    val density = LocalDensity.current
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val circleSize = minOf(maxWidth, maxHeight, START_CIRCLE_MAX_SIZE)
-        val circleTop = (maxHeight - circleSize - RUNNING_CONTROLS_BELOW_RING) / 2
-        val headerBottom = with(density) { headerHeightPx.toDp() } + HEADER_CIRCLE_MIN_GAP
-        val fitsOverlay = circleTop >= headerBottom
+        val viewportHeight = maxHeight
+        val circleSize = minOf(maxWidth, maxHeight, COUNTDOWN_RING_MAX_SIZE)
 
-        if (fitsOverlay) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                circle(circleSize)
-                Spacer(modifier = Modifier.height(RUNNING_CONTROLS_BELOW_RING))
-            }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .onSizeChanged { headerHeightPx = it.height },
-            ) {
+        Layout(
+            content = {
                 header()
-            }
-        } else {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(bottom = 24.dp),
-            ) {
-                Box(modifier = Modifier.onSizeChanged { headerHeightPx = it.height }) {
-                    header()
-                }
-                Spacer(modifier = Modifier.height(HEADER_CIRCLE_MIN_GAP))
                 circle(circleSize)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+        ) { measurables, constraints ->
+            val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
+            val headerPlaceable = measurables[0].measure(childConstraints)
+            val circlePlaceable = measurables[1].measure(childConstraints)
+
+            val viewportPx = viewportHeight.roundToPx()
+            val centredTop = (viewportPx - circlePlaceable.height - RUNNING_CONTROLS_BELOW_RING.roundToPx()) / 2
+            val minTop = headerPlaceable.height + HEADER_CIRCLE_MIN_GAP.roundToPx()
+            val circleTop = maxOf(centredTop, minTop)
+            val height = maxOf(
+                viewportPx,
+                circleTop + circlePlaceable.height + COLLAPSED_BOTTOM_PADDING.roundToPx(),
+            )
+            val width = constraints.maxWidth
+
+            layout(width, height) {
+                headerPlaceable.placeRelative((width - headerPlaceable.width) / 2, 0)
+                circlePlaceable.placeRelative((width - circlePlaceable.width) / 2, circleTop)
             }
         }
     }
@@ -248,7 +236,7 @@ private fun TimerSummaryCard(
     onToggle: () -> Unit,
 ) {
     val state = stringResource(if (expanded) R.string.timer_config_expanded else R.string.timer_config_collapsed)
-    val editLabel = stringResource(R.string.timer_summary_edit_description)
+    val description = stringResource(R.string.timer_summary_edit_description, summary)
 
     Surface(
         onClick = onToggle,
@@ -260,7 +248,7 @@ private fun TimerSummaryCard(
             .padding(horizontal = 24.dp)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
-                contentDescription = "$editLabel: $summary"
+                contentDescription = description
                 stateDescription = state
             },
     ) {

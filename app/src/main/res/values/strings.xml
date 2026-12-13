@@ -32,7 +32,7 @@
     <string name="timer_summary_hours_minutes">%1$d h %2$d min</string>
     <string name="timer_summary_reps_single">%d reps</string>
     <string name="timer_summary_reps_range">%1$d–%2$d reps</string>
-    <string name="timer_summary_edit_description">Edit break interval</string>
+    <string name="timer_summary_edit_description">Edit break interval: %1$s</string>
     <string name="timer_config_collapsed">Collapsed</string>
     <string name="timer_config_expanded">Expanded</string>
     <string name="timer_start_description">Start timer, %s</string>

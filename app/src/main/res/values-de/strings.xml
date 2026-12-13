@@ -32,7 +32,7 @@
     <string name="timer_summary_hours_minutes">%1$d Std. %2$d Min.</string>
     <string name="timer_summary_reps_single">%d Wdh.</string>
     <string name="timer_summary_reps_range">%1$d–%2$d Wdh.</string>
-    <string name="timer_summary_edit_description">Pausenintervall bearbeiten</string>
+    <string name="timer_summary_edit_description">Pausenintervall bearbeiten: %1$s</string>
     <string name="timer_config_collapsed">Eingeklappt</string>
     <string name="timer_config_expanded">Ausgeklappt</string>
     <string name="timer_start_description">Timer starten, %s</string>
