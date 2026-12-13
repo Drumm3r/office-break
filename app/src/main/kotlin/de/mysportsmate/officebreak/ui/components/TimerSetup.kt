@@ -59,6 +59,7 @@ fun TimerSetup(
     onRepsMaxChange: (Int) -> Unit,
     onRepsLinkedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    showTitle: Boolean = true,
 ) {
     var showTimeInputDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -81,10 +82,12 @@ fun TimerSetup(
             .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(R.string.timer_interval_label),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        if (showTitle) {
+            Text(
+                text = stringResource(R.string.timer_interval_label),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
 
         Text(
             text = stringResource(R.string.timer_interval_hint),
