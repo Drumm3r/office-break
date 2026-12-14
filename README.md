@@ -7,6 +7,7 @@ Android app for regular movement breaks at the office. Set a timer, start it, an
 
 ## Features
 
+- Compact start screen -- a summary card ("45 min · 8–12 reps") and a large round Start button placed exactly where the countdown ring appears; tap the card to expand the full timer settings
 - Adjustable timer duration (hours + minutes) via sliders or manual input
 - Configurable repetition range (min/max) with linkable sliders for fixed or randomized reps
 - Circular countdown display

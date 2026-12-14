@@ -13,6 +13,7 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Changed
 
+- **Compact start screen (OB-2)** — The idle timer screen no longer opens with all sliders. It shows the break interval as a tappable summary card (e.g. "45 min · 8–12 reps") and a large round Start button the size and position of the countdown ring, so starting turns the button into the ring in place. Tapping the card expands the full settings with the regular Start button; the expanded state is not remembered. With no interval set the settings stay open. Running, paused, expired and end-of-shift screens are unchanged.
 - **New Ko-fi page** — The in-app donation prompt, the "Support the project" setting, the README badge and `FUNDING.yml` now point to the shared MySportsMate page (`ko-fi.com/mysportsmate`) instead of the personal one.
 
 ### Build
