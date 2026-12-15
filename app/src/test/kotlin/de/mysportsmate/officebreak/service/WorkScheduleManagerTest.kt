@@ -3,8 +3,10 @@ package de.mysportsmate.officebreak.service
 import de.mysportsmate.officebreak.data.DEFAULT_WEEK_SCHEDULE
 import de.mysportsmate.officebreak.data.DaySchedule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
@@ -69,5 +71,34 @@ class WorkScheduleManagerTest {
         assertEquals(8, custom.get(Calendar.HOUR_OF_DAY))
         assertEquals(30, custom.get(Calendar.MINUTE))
         assertEquals(10, default.get(Calendar.MINUTE))
+    }
+
+    @Test
+    fun `reminder shown when timer is idle`() {
+        assertTrue(WorkScheduleManager.shouldShowWorkStartReminder(TimerState.Idle))
+    }
+
+    @Test
+    fun `reminder shown when an unacknowledged break alert is left over`() {
+        assertTrue(WorkScheduleManager.shouldShowWorkStartReminder(TimerState.Expired))
+    }
+
+    @Test
+    fun `reminder shown when previous shift ended`() {
+        assertTrue(WorkScheduleManager.shouldShowWorkStartReminder(TimerState.WorkEnded))
+    }
+
+    @Test
+    fun `reminder skipped while timer is running`() {
+        assertFalse(
+            WorkScheduleManager.shouldShowWorkStartReminder(TimerState.Running(remainingSeconds = 60, totalSeconds = 120)),
+        )
+    }
+
+    @Test
+    fun `reminder skipped while timer is paused`() {
+        assertFalse(
+            WorkScheduleManager.shouldShowWorkStartReminder(TimerState.Paused(remainingSeconds = 60, totalSeconds = 120)),
+        )
     }
 }

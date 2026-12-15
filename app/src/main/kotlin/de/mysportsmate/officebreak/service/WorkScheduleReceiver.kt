@@ -35,10 +35,10 @@ class WorkScheduleReceiver : BroadcastReceiver() {
         val state = TimerStateHolder.instance.state.value
         Log.d(TAG, "Timer state: $state, notifications enabled: ${NotificationManagerCompat.from(context).areNotificationsEnabled()}")
 
-        if (state is TimerState.Idle) {
+        if (WorkScheduleManager.shouldShowWorkStartReminder(state)) {
             showWorkStartNotification(context)
         } else {
-            Log.d(TAG, "Timer not idle, skipping notification")
+            Log.d(TAG, "Timer counting down, skipping notification")
         }
 
         val pendingResult = goAsync()
