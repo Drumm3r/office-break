@@ -83,6 +83,7 @@ import de.mysportsmate.officebreak.data.resolveEffectiveSchedule
 import de.mysportsmate.officebreak.data.validated
 import de.mysportsmate.officebreak.data.SettingsRepository
 import de.mysportsmate.officebreak.ui.components.ConfirmationDialog
+import de.mysportsmate.officebreak.ui.components.ExactAlarmHint
 import de.mysportsmate.officebreak.ui.components.LabeledSwitchRow
 import de.mysportsmate.officebreak.ui.components.VolumeBar
 import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
@@ -354,6 +355,8 @@ fun SettingsScreen(
             )
 
             if (workScheduleEnabled) {
+                ExactAlarmHint(modifier = Modifier.padding(vertical = 8.dp))
+
                 val dayNames = listOf(
                     stringResource(R.string.day_mon),
                     stringResource(R.string.day_tue),

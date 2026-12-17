@@ -313,6 +313,15 @@ class TimerViewModel @JvmOverloads constructor(
                 }
         }
         viewModelScope.launch {
+            // A timer started elsewhere (work-start reminder, widget) replaces an unacknowledged break.
+            timerStateHolder.state.collect { state ->
+                if (state is TimerState.Running) {
+                    _currentExercise.value = null
+                    _currentReps.value = null
+                }
+            }
+        }
+        viewModelScope.launch {
             shuffleBag = ShuffleBag(
                 initialUsed = repository.usedExerciseNames.first(),
                 initialLast = repository.lastPickedName.first(),

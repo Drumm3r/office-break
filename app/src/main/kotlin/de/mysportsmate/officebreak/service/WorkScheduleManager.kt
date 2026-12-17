@@ -7,8 +7,15 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import de.mysportsmate.officebreak.data.AppJson
+import de.mysportsmate.officebreak.data.DEFAULT_WEEK_SCHEDULE
 import de.mysportsmate.officebreak.data.DaySchedule
+import de.mysportsmate.officebreak.data.SettingsRepository
+import de.mysportsmate.officebreak.data.dataStore
 import de.mysportsmate.officebreak.data.resolveEffectiveSchedule
+import kotlinx.coroutines.flow.first
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -73,6 +80,37 @@ object WorkScheduleManager {
         scheduleAlarm(context, alarmTime.timeInMillis)
     }
 
+    /** Reads the stored schedule and (re)schedules the next reminder if the work schedule is enabled. */
+    suspend fun rescheduleFromSettings(
+        context: Context,
+        dataStore: DataStore<Preferences> = context.dataStore,
+    ) {
+        val prefs = dataStore.data.first()
+        val enabled = prefs[SettingsRepository.KEY_WORK_SCHEDULE_ENABLED] ?: false
+        if (!enabled) return
+
+        val schedule = prefs[SettingsRepository.KEY_WEEK_SCHEDULE]?.let { json ->
+            try {
+                AppJson.decodeFromString<List<DaySchedule>>(json)
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to decode stored week schedule, using the default", e)
+                null
+            }
+        } ?: DEFAULT_WEEK_SCHEDULE
+        scheduleNextWorkStartReminder(context, schedule)
+    }
+
+    /**
+     * Without exact alarms Android may deliver the reminder up to an hour late. The permission is
+     * denied by default on new installs since Android 14.
+     */
+    fun canScheduleExactAlarms(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+
+        return alarmManager.canScheduleExactAlarms()
+    }
+
     fun cancelWorkStartReminder(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pendingIntent = buildPendingIntent(context)
@@ -83,7 +121,7 @@ object WorkScheduleManager {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pendingIntent = buildPendingIntent(context)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+        if (!canScheduleExactAlarms(context)) {
             Log.w(TAG, "Exact alarm permission not granted, using inexact alarm")
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, timeMillis, pendingIntent)
             return

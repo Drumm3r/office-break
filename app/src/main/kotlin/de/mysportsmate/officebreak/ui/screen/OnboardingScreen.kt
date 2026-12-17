@@ -54,6 +54,7 @@ import de.mysportsmate.officebreak.data.DaySchedule
 import de.mysportsmate.officebreak.data.ExerciseMode
 import de.mysportsmate.officebreak.data.FitnessLevel
 import de.mysportsmate.officebreak.data.resolveEffectiveSchedule
+import de.mysportsmate.officebreak.ui.components.ExactAlarmHint
 import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
 
 @Composable
@@ -527,6 +528,8 @@ private fun WorkScheduleStep(
         }
 
         if (enabled) {
+            ExactAlarmHint(modifier = Modifier.padding(vertical = 8.dp))
+
             Spacer(modifier = Modifier.height(8.dp))
 
             Row(

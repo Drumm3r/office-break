@@ -363,6 +363,23 @@ class TimerViewModelTest {
     }
 
     @Test
+    fun `timer started from outside the app drops the unacknowledged break`() = runTest {
+        val collectors = collectFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+        timerStateHolder.update(TimerState.Expired)
+        viewModel.onTimerExpired()
+        assertNotNull(viewModel.currentExercise.value)
+
+        timerStateHolder.update(TimerState.Running(remainingSeconds = 60, totalSeconds = 60))
+        advanceUntilIdle()
+
+        assertNull(viewModel.currentExercise.value)
+        assertNull(viewModel.currentReps.value)
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
     fun `onTimerExpired cycles through all exercises before repeating`() = runTest {
         val collectors = collectFlows().map { flow -> launch { flow.collect {} } }
         advanceUntilIdle()
