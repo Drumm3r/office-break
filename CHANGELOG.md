@@ -19,7 +19,7 @@ All notable changes to Office Break are documented here. Newest on top.
 ### Build
 
 - **Android Gradle Plugin 9.2.1 → 9.5.3** — latest stable AGP (Dependabot only offered 9.3.1).
-- **Gradle wrapper 9.5.0 → 9.7.0** and **`androidx.compose:compose-bom` 2026.05.01 → 2026.08.00** (from Dependabot #51).
+- **Gradle wrapper 9.5.0 → 9.9.4** (from Dependabot #51 and #63) and **`androidx.compose:compose-bom` 2026.05.01 → 2026.08.00** (from Dependabot #51).
 - **GitHub Actions** — `actions/checkout` 6.0.3 → 7.0.1, `actions/setup-java` 5.3.0 → 5.7.0, `gradle/actions/setup-gradle` 6.2.0 → 6.3.0 (from Dependabot #50).
 - **`gradle/verification-metadata.xml` rebuilt from scratch** — stale pins for replaced versions removed; regenerated via `./gradlew --write-verification-metadata sha256 assembleDebug test lintFdroidDebug lintGplayDebug assembleRelease bundleGplayRelease assembleFdroidDebugAndroidTest assembleGplayDebugAndroidTest`, covering every CI and Play-release task.
 
