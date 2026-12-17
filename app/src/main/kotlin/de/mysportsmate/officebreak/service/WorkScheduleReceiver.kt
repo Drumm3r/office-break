@@ -12,23 +12,15 @@ import androidx.core.app.NotificationManagerCompat
 import de.mysportsmate.officebreak.MainActivity
 import de.mysportsmate.officebreak.OfficeBreakApp
 import de.mysportsmate.officebreak.R
-import de.mysportsmate.officebreak.data.SettingsRepository
-import de.mysportsmate.officebreak.data.dataStore
 import de.mysportsmate.officebreak.locale.LocaleHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class WorkScheduleReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         Log.d(TAG, "onReceive action=${intent?.action}")
-
-        if (intent?.action == ACTION_START_TIMER) {
-            handleStartTimerAction(context)
-            return
-        }
 
         if (intent?.action == AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED) {
             rescheduleAsync(context)
@@ -100,30 +92,6 @@ class WorkScheduleReceiver : BroadcastReceiver() {
         manager.notify(NOTIFICATION_ID, notification)
     }
 
-    private fun handleStartTimerAction(context: Context) {
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-        manager.cancel(NOTIFICATION_ID)
-
-        val pendingResult = goAsync()
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val prefs = context.dataStore.data.first()
-                val hours = prefs[SettingsRepository.KEY_TIMER_HOURS] ?: SettingsRepository.DEFAULT_HOURS
-                val minutes = prefs[SettingsRepository.KEY_TIMER_MINUTES] ?: SettingsRepository.DEFAULT_MINUTES
-                val totalSeconds = (hours * 3600L) + (minutes * 60L)
-
-                if (totalSeconds > 0) {
-                    val language = prefs[SettingsRepository.KEY_LANGUAGE] ?: SettingsRepository.LANGUAGE_SYSTEM
-                    DefaultTimerServiceController(context).startTimer(totalSeconds, language, freestyle = false)
-                }
-            } catch (e: Exception) {
-                android.util.Log.e("WorkScheduleReceiver", "Failed to start timer from notification", e)
-            } finally {
-                pendingResult.finish()
-            }
-        }
-    }
-
     private suspend fun rescheduleReminder(context: Context) {
         try {
             WorkScheduleManager.rescheduleFromSettings(context)
@@ -134,8 +102,7 @@ class WorkScheduleReceiver : BroadcastReceiver() {
 
     companion object {
         private const val TAG = "WorkScheduleReceiver"
-        private const val NOTIFICATION_ID = 3
-        const val ACTION_START_TIMER = "de.mysportsmate.officebreak.ACTION_START_TIMER_FROM_NOTIFICATION"
+        internal const val NOTIFICATION_ID = 3
         private const val START_ACTION_REQUEST_CODE = 1002
     }
 }

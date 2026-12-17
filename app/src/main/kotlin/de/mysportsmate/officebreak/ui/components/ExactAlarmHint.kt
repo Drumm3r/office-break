@@ -35,11 +35,14 @@ import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
  * The state is re-read on resume because the user grants it in the system settings.
  */
 @Composable
-fun ExactAlarmHint(modifier: Modifier = Modifier) {
+fun ExactAlarmHint(
+    modifier: Modifier = Modifier,
+    canScheduleExactAlarms: (Context) -> Boolean = WorkScheduleManager::canScheduleExactAlarms,
+) {
     val context = LocalContext.current
-    var exactAlarmsAllowed by remember { mutableStateOf(WorkScheduleManager.canScheduleExactAlarms(context)) }
+    var exactAlarmsAllowed by remember { mutableStateOf(canScheduleExactAlarms(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        exactAlarmsAllowed = WorkScheduleManager.canScheduleExactAlarms(context)
+        exactAlarmsAllowed = canScheduleExactAlarms(context)
     }
 
     if (!exactAlarmsAllowed) {
