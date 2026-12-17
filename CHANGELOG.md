@@ -15,6 +15,8 @@ All notable changes to Office Break are documented here. Newest on top.
 - **Work-start reminder could arrive up to an hour late** — Since Android 14 new installs do not get the "Alarms & reminders" access by default, and the app silently fell back to an inexact alarm. The work schedule (settings and onboarding) now shows a hint with a button to the system setting while the access is missing. Once granted, the pending reminder is rescheduled as an exact alarm right away.
 - **"Start" in the work-start reminder did not open the app** — The timer started, but Android 12+ blocks opening an activity from a notification's broadcast receiver. The action now goes through a small invisible, non-exported activity (`StartTimerActivity`) that starts the timer and opens the app. A break dialog left over from the previous day is dismissed when a new timer starts.
 - **Start button cut off in landscape** — The collapsed start screen now puts the summary card and the round Start button side by side in landscape when they do not fit below each other. Portrait is unchanged.
+- **Back button closed the app from sub screens** — The phone's back button or gesture now returns from settings, statistics, achievements and exercise settings to the timer, like the back arrow in the app, and goes back one step in the onboarding. Before, it left the app.
+- **Onboarding lost the work schedule on rotation** — The work schedule entered in the onboarding was reset to the defaults when the phone was rotated. It is now kept like the other onboarding choices.
 
 ### Changed
 

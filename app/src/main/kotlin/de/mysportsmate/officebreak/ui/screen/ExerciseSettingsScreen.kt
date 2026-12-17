@@ -1,5 +1,6 @@
 package de.mysportsmate.officebreak.ui.screen
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -69,6 +70,8 @@ fun ExerciseSettingsScreen(
     onErrorShown: () -> Unit = {},
     successEvents: Flow<Unit> = emptyFlow(),
 ) {
+    BackHandler(onBack = onBack)
+
     var newExerciseName by rememberSaveable { mutableStateOf("") }
     val listState = remember(exerciseMode) { LazyListState() }
 
