@@ -37,8 +37,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.mysportsmate.officebreak.R
+import de.mysportsmate.officebreak.data.AppJson
 import de.mysportsmate.officebreak.data.DEFAULT_WEEK_SCHEDULE
 import de.mysportsmate.officebreak.data.DaySchedule
 import de.mysportsmate.officebreak.data.ExerciseMode
@@ -57,6 +58,12 @@ import de.mysportsmate.officebreak.data.FitnessLevel
 import de.mysportsmate.officebreak.data.resolveEffectiveSchedule
 import de.mysportsmate.officebreak.ui.components.ExactAlarmHint
 import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
+import kotlinx.serialization.encodeToString
+
+private val WeekScheduleSaver = Saver<List<DaySchedule>, String>(
+    save = { AppJson.encodeToString(it) },
+    restore = { AppJson.decodeFromString(it) },
+)
 
 @Composable
 fun OnboardingScreen(
@@ -66,9 +73,9 @@ fun OnboardingScreen(
     var currentStep by rememberSaveable { mutableIntStateOf(0) }
     var selectedLevelOrdinal by rememberSaveable { mutableIntStateOf(-1) }
     var selectedModeOrdinal by rememberSaveable { mutableIntStateOf(-1) }
-    var workScheduleEnabled by remember { mutableStateOf(false) }
-    var autoModeByDayEnabled by remember { mutableStateOf(false) }
-    var weekSchedule by remember { mutableStateOf(DEFAULT_WEEK_SCHEDULE) }
+    var workScheduleEnabled by rememberSaveable { mutableStateOf(false) }
+    var autoModeByDayEnabled by rememberSaveable { mutableStateOf(false) }
+    var weekSchedule by rememberSaveable(stateSaver = WeekScheduleSaver) { mutableStateOf(DEFAULT_WEEK_SCHEDULE) }
 
     val selectedLevel = if (selectedLevelOrdinal >= 0) {
         FitnessLevel.entries[selectedLevelOrdinal]

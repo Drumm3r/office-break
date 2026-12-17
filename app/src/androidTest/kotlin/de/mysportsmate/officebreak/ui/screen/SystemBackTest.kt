@@ -137,4 +137,18 @@ class SystemBackTest {
         text(R.string.onboarding_level_beginner).assertIsDisplayed()
         assertFalse(activity.isFinishing)
     }
+
+    @Test
+    fun onboarding_firstStepLeavesBackToTheSystem() {
+        composeRule.setContent { OfficeBreakTheme { OnboardingScreen(onComplete = { _, _ -> }) } }
+        composeRule.waitForIdle()
+
+        assertFalse(composeRule.activity.onBackPressedDispatcher.hasEnabledCallbacks())
+
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.onboarding_level_beginner)).performClick()
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.onboarding_next)).performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(composeRule.activity.onBackPressedDispatcher.hasEnabledCallbacks())
+    }
 }
