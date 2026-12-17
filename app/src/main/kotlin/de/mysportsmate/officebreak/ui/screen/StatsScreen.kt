@@ -1,5 +1,6 @@
 package de.mysportsmate.officebreak.ui.screen
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +48,8 @@ fun StatsScreen(
     breakRecords: List<BreakRecord>,
     onBack: () -> Unit,
 ) {
+    BackHandler(onBack = onBack)
+
     Scaffold(
         topBar = {
             TopAppBar(

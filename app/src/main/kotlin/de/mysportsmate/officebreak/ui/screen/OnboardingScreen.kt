@@ -1,5 +1,6 @@
 package de.mysportsmate.officebreak.ui.screen
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -82,6 +83,8 @@ fun OnboardingScreen(
     }
 
     val totalSteps = 4
+
+    BackHandler(enabled = currentStep > 0) { currentStep-- }
 
     Scaffold { innerPadding ->
         Column(

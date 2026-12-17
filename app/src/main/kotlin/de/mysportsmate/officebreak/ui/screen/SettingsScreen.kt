@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -144,6 +145,8 @@ fun SettingsScreen(
     onClearAllData: () -> Unit,
     onBack: () -> Unit,
 ) {
+    BackHandler(onBack = onBack)
+
     var showResetStatsDialog by rememberSaveable { mutableStateOf(false) }
     var showImportConfirmDialog by rememberSaveable { mutableStateOf(false) }
     var showClearAllDialog by rememberSaveable { mutableStateOf(false) }

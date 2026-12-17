@@ -1,5 +1,6 @@
 package de.mysportsmate.officebreak.ui.screen
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,6 +57,8 @@ fun AchievementsScreen(
     achievementState: AchievementState,
     onBack: () -> Unit,
 ) {
+    BackHandler(onBack = onBack)
+
     val grouped = AchievementRegistry.all.groupBy { it.category }
 
     Scaffold(
