@@ -49,6 +49,18 @@ object WorkScheduleManager {
         return null
     }
 
+    /**
+     * The work-start reminder is only redundant while a countdown is actually in progress.
+     * Expired and WorkEnded are leftovers of an earlier session (e.g. an unacknowledged break
+     * alert, or the previous shift's end) that survive in memory while the process lives, so
+     * they must not suppress the reminder (#61).
+     */
+    internal fun shouldShowWorkStartReminder(state: TimerState): Boolean =
+        when (state) {
+            is TimerState.Running, is TimerState.Paused -> false
+            TimerState.Idle, TimerState.Expired, TimerState.WorkEnded -> true
+        }
+
     fun scheduleNextWorkStartReminder(context: Context, schedule: List<DaySchedule>) {
         val now = Calendar.getInstance()
         val alarmTime = computeNextWorkStartTime(schedule, now)
