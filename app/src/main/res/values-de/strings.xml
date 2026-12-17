@@ -84,6 +84,8 @@
     <string name="settings_work_schedule">Arbeitszeiten</string>
     <string name="settings_work_schedule_enabled">Arbeitszeiten</string>
     <string name="settings_work_schedule_hint">Timer pausiert automatisch in der Pause und stoppt am Schichtende</string>
+    <string name="exact_alarm_hint">Die Erinnerung zum Arbeitsbeginn kann bis zu einer Stunde zu spät kommen. Erlaube „Wecker und Erinnerungen“, damit sie pünktlich kommt.</string>
+    <string name="exact_alarm_allow">Erlauben</string>
     <string name="settings_work_start">Arbeitsbeginn</string>
     <string name="settings_work_end">Arbeitsende</string>
     <string name="settings_lunch_start">Pausenbeginn</string>

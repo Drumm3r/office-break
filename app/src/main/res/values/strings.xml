@@ -84,6 +84,8 @@
     <string name="settings_work_schedule">Work Schedule</string>
     <string name="settings_work_schedule_enabled">Work schedule</string>
     <string name="settings_work_schedule_hint">Automatically pause during breaks and stop at end of shift</string>
+    <string name="exact_alarm_hint">Reminders at work start may arrive up to an hour late. Allow \"Alarms &amp; reminders\" so they arrive on time.</string>
+    <string name="exact_alarm_allow">Allow</string>
     <string name="settings_work_start">Work start</string>
     <string name="settings_work_end">Work end</string>
     <string name="settings_lunch_start">Break start</string>

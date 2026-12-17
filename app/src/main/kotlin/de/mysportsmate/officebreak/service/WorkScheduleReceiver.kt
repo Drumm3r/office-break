@@ -1,5 +1,6 @@
 package de.mysportsmate.officebreak.service
 
+import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -11,9 +12,6 @@ import androidx.core.app.NotificationManagerCompat
 import de.mysportsmate.officebreak.MainActivity
 import de.mysportsmate.officebreak.OfficeBreakApp
 import de.mysportsmate.officebreak.R
-import de.mysportsmate.officebreak.data.AppJson
-import de.mysportsmate.officebreak.data.DEFAULT_WEEK_SCHEDULE
-import de.mysportsmate.officebreak.data.DaySchedule
 import de.mysportsmate.officebreak.data.SettingsRepository
 import de.mysportsmate.officebreak.data.dataStore
 import de.mysportsmate.officebreak.locale.LocaleHelper
@@ -32,6 +30,11 @@ class WorkScheduleReceiver : BroadcastReceiver() {
             return
         }
 
+        if (intent?.action == AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED) {
+            rescheduleAsync(context)
+            return
+        }
+
         val state = TimerStateHolder.instance.state.value
         Log.d(TAG, "Timer state: $state, notifications enabled: ${NotificationManagerCompat.from(context).areNotificationsEnabled()}")
 
@@ -41,10 +44,14 @@ class WorkScheduleReceiver : BroadcastReceiver() {
             Log.d(TAG, "Timer counting down, skipping notification")
         }
 
+        rescheduleAsync(context)
+    }
+
+    private fun rescheduleAsync(context: Context) {
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                rescheduleForTomorrow(context)
+                rescheduleReminder(context)
             } finally {
                 pendingResult.finish()
             }
@@ -64,12 +71,14 @@ class WorkScheduleReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val startTimerIntent = PendingIntent.getBroadcast(
+        // Must be an activity: Android 12+ blocks activity starts from a notification's receiver.
+        val startTimerIntent = PendingIntent.getActivity(
             context,
             START_ACTION_REQUEST_CODE,
-            Intent(ACTION_START_TIMER)
-                .setComponent(ComponentName(context, WorkScheduleReceiver::class.java))
-                .setPackage(context.packageName),
+            Intent()
+                .setComponent(ComponentName(context, StartTimerActivity::class.java))
+                .setPackage(context.packageName)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
@@ -106,12 +115,6 @@ class WorkScheduleReceiver : BroadcastReceiver() {
                 if (totalSeconds > 0) {
                     val language = prefs[SettingsRepository.KEY_LANGUAGE] ?: SettingsRepository.LANGUAGE_SYSTEM
                     DefaultTimerServiceController(context).startTimer(totalSeconds, language, freestyle = false)
-
-                    val activityIntent = Intent(context, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                        setPackage(context.packageName)
-                    }
-                    context.startActivity(activityIntent)
                 }
             } catch (e: Exception) {
                 android.util.Log.e("WorkScheduleReceiver", "Failed to start timer from notification", e)
@@ -121,23 +124,9 @@ class WorkScheduleReceiver : BroadcastReceiver() {
         }
     }
 
-    private suspend fun rescheduleForTomorrow(context: Context) {
+    private suspend fun rescheduleReminder(context: Context) {
         try {
-            val prefs = context.dataStore.data.first()
-            val enabled = prefs[SettingsRepository.KEY_WORK_SCHEDULE_ENABLED] ?: false
-            if (enabled) {
-                val scheduleJson = prefs[SettingsRepository.KEY_WEEK_SCHEDULE]
-                val schedule = if (scheduleJson != null) {
-                    try {
-                        AppJson.decodeFromString<List<DaySchedule>>(scheduleJson)
-                    } catch (_: Exception) {
-                        DEFAULT_WEEK_SCHEDULE
-                    }
-                } else {
-                    DEFAULT_WEEK_SCHEDULE
-                }
-                WorkScheduleManager.scheduleNextWorkStartReminder(context, schedule)
-            }
+            WorkScheduleManager.rescheduleFromSettings(context)
         } catch (e: Exception) {
             android.util.Log.e("WorkScheduleReceiver", "Failed to reschedule alarm", e)
         }
