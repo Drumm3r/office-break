@@ -12,6 +12,8 @@ All notable changes to Office Break are documented here. Newest on top.
 - **TTS announcement ignored Do Not Disturb and the in-app volume (#52)** — `BreakTtsManager` set no audio attributes, so the exercise announcement played on the media stream (not muted by Do Not Disturb) at full engine volume. It now uses notification usage with `CONTENT_TYPE_SPEECH`, scales with the in-app volume slider via `KEY_PARAM_VOLUME`, and is skipped entirely when the app volume is muted / 0.
 - **Alert audio and channels centralised** — Audio attributes for beep, custom sound, preview, vibration fallback and TTS now come from one place (`AlertAudio`), and notification channels are defined as data (`AlertChannels`), so a future change cannot silently miss one call site. Unit tests cover the volume mapping, the notification usage, the silent expiry channel and the unchanged existing channel IDs.
 
+- **Start button cut off in landscape** — The collapsed start screen now puts the summary card and the round Start button side by side in landscape when they do not fit below each other. Portrait is unchanged.
+
 ### Changed
 
 - **Compact start screen (OB-2)** — The idle timer screen no longer opens with all sliders. It shows the break interval as a tappable summary card (e.g. "45 min · 8–12 reps") and a large round Start button the size and position of the countdown ring, so starting turns the button into the ring in place. Tapping the card expands the full settings with the regular Start button; the expanded state is not remembered. With no interval set the settings stay open. Running, paused, expired and end-of-shift screens are unchanged.

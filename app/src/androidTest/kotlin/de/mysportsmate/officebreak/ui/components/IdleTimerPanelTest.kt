@@ -167,4 +167,17 @@ class IdleTimerPanelTest {
         )
         assertTrue(abs(((start.left + start.right) / 2 - 200.dp).value) <= 1f)
     }
+
+    @Test
+    fun landscape_startButtonIsFullyVisibleNextToTheCard() {
+        val height = 250.dp
+        setPanel(width = 640.dp, height = height)
+
+        val card = composeRule.onNodeWithContentDescription(cardDescription(summary45Min())).getUnclippedBoundsInRoot()
+        val start = composeRule.onNodeWithContentDescription(startDescription(45)).getUnclippedBoundsInRoot()
+
+        assertTrue("start button (left ${start.left}) overlaps the card (right ${card.right})", start.left >= card.right)
+        assertTrue("start button is cut off: ${start.top}..${start.bottom}", start.top >= 0.dp && start.bottom <= height)
+        assertEquals((start.right - start.left).value, (start.bottom - start.top).value, 1f)
+    }
 }
