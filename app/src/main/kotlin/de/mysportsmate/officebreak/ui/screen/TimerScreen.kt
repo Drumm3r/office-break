@@ -21,6 +21,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.activity.compose.LocalActivity
+import android.content.Context
 import android.view.WindowManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -47,6 +48,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mysportsmate.officebreak.R
+import de.mysportsmate.officebreak.service.WorkScheduleManager
 import de.mysportsmate.officebreak.service.TimerState
 import de.mysportsmate.officebreak.widget.WidgetTimerState
 import de.mysportsmate.officebreak.data.AchievementRegistry
@@ -530,47 +532,70 @@ fun TimerScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 } else if (timerState is TimerState.Idle) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.End,
-                    ) {
-                        Row(modifier = Modifier.padding(8.dp)) {
-                            IconButton(onClick = { showStats = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.BarChart,
-                                    contentDescription = stringResource(R.string.stats_title),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                            IconButton(onClick = { showAchievements = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.EmojiEvents,
-                                    contentDescription = stringResource(R.string.achievements_title),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                            IconButton(onClick = { showExerciseSettings = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.FitnessCenter,
-                                    contentDescription = stringResource(R.string.exercises_title),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                            IconButton(onClick = { showSettings = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.Settings,
-                                    contentDescription = stringResource(R.string.settings_title),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                        }
-                        // Shown here too: after onboarding or an update, nobody opens the settings.
-                        if (workScheduleEnabled) {
-                            ExactAlarmHint(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
-                        }
-                    }
+                    IdleTopBar(
+                        workScheduleEnabled = workScheduleEnabled,
+                        onOpenStats = { showStats = true },
+                        onOpenAchievements = { showAchievements = true },
+                        onOpenExercises = { showExerciseSettings = true },
+                        onOpenSettings = { showSettings = true },
+                    )
                 }
             }
+        }
+    }
+}
+
+/** Icon bar of the start screen, with the exact alarm hint below it while the access is missing. */
+@Composable
+internal fun IdleTopBar(
+    workScheduleEnabled: Boolean,
+    onOpenStats: () -> Unit,
+    onOpenAchievements: () -> Unit,
+    onOpenExercises: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    canScheduleExactAlarms: (Context) -> Boolean = WorkScheduleManager::canScheduleExactAlarms,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.End,
+    ) {
+        Row(modifier = Modifier.padding(8.dp)) {
+            IconButton(onClick = onOpenStats) {
+                Icon(
+                    imageVector = Icons.Default.BarChart,
+                    contentDescription = stringResource(R.string.stats_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+            IconButton(onClick = onOpenAchievements) {
+                Icon(
+                    imageVector = Icons.Default.EmojiEvents,
+                    contentDescription = stringResource(R.string.achievements_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+            IconButton(onClick = onOpenExercises) {
+                Icon(
+                    imageVector = Icons.Default.FitnessCenter,
+                    contentDescription = stringResource(R.string.exercises_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = stringResource(R.string.settings_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        // Shown here too: after onboarding or an update, nobody opens the settings.
+        if (workScheduleEnabled) {
+            ExactAlarmHint(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                canScheduleExactAlarms = canScheduleExactAlarms,
+            )
         }
     }
 }
