@@ -63,6 +63,22 @@ class WorkScheduleManagerTest {
     }
 
     @Test
+    fun `reminder fires at work start by default`() {
+        val result = WorkScheduleManager.computeNextWorkStartTime(DEFAULT_WEEK_SCHEDULE, calendarAt(hour = 7, minute = 0))!!
+
+        assertEquals(8, result.get(Calendar.HOUR_OF_DAY))
+        assertEquals(0, result.get(Calendar.MINUTE))
+    }
+
+    @Test
+    fun `reminder at work start moves to the next day once it has fired`() {
+        val result = WorkScheduleManager.computeNextWorkStartTime(DEFAULT_WEEK_SCHEDULE, calendarAt(hour = 8, minute = 0))!!
+
+        assertEquals(21, result.get(Calendar.DAY_OF_MONTH))
+        assertEquals(8, result.get(Calendar.HOUR_OF_DAY))
+    }
+
+    @Test
     fun `reminder delay is additive`() {
         val now = calendarAt(hour = 7, minute = 0)
         val default = WorkScheduleManager.computeNextWorkStartTime(DEFAULT_WEEK_SCHEDULE, now, reminderDelayMinutes = 10)!!

@@ -24,7 +24,7 @@ object WorkScheduleManager {
 
     private const val TAG = "WorkScheduleManager"
     private const val REQUEST_CODE = 1001
-    internal const val REMINDER_DELAY_MINUTES = 10
+    internal const val REMINDER_DELAY_MINUTES = 0
 
     /**
      * Pure function: given a weekly schedule and a reference time, returns the
