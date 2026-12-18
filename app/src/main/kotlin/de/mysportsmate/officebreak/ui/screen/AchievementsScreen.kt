@@ -49,6 +49,7 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -176,7 +177,7 @@ private fun AchievementItem(
                 if (isUnlocked && unlockTimestamp != null) {
                     val dateStr = Instant.ofEpochMilli(unlockTimestamp)
                         .atZone(ZoneId.systemDefault())
-                        .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+                        .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
                     Text(
                         text = dateStr,
                         style = MaterialTheme.typography.labelSmall,

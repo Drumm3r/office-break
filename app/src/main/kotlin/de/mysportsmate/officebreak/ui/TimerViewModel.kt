@@ -778,6 +778,7 @@ class TimerViewModel @JvmOverloads constructor(
             repository.setUsedExerciseNames(emptySet())
             repository.setLastPickedName(null)
             repository.clearModeOverride()
+            applyDayDefaultModeNow()
         }
         serviceController.resetTimer()
     }
@@ -799,6 +800,7 @@ class TimerViewModel @JvmOverloads constructor(
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to clear mode override", e)
             }
+            applyDayDefaultModeNow()
         }
         serviceController.resetTimer()
     }

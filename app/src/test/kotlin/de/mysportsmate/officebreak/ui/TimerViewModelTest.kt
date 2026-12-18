@@ -1784,6 +1784,28 @@ class TimerViewModelTest {
     }
 
     @Test
+    fun `resetTimer restores day default mode right away`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        val schedule = DEFAULT_WEEK_SCHEDULE.map {
+            it.copy(enabled = true, linked = false, defaultMode = ExerciseMode.HOME_WORKOUT)
+        }
+        repository.setWeekSchedule(schedule)
+        repository.setAutoModeByDayEnabled(enabled = true, seedMode = null)
+        repository.setExerciseMode(ExerciseMode.OFFICE)
+        repository.setModeOverrideForToday(ExerciseMode.OFFICE)
+        advanceUntilIdle()
+
+        viewModel.resetTimer()
+        advanceUntilIdle()
+
+        assertEquals(ExerciseMode.HOME_WORKOUT, repository.exerciseMode.first())
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
     fun `resetTimer clears mode override`() = runTest {
         val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
         advanceUntilIdle()
@@ -1796,6 +1818,28 @@ class TimerViewModelTest {
         advanceUntilIdle()
 
         assertNull(repository.modeOverrideForToday.first())
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
+    fun `dismissWorkEnded restores day default mode right away`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        val schedule = DEFAULT_WEEK_SCHEDULE.map {
+            it.copy(enabled = true, linked = false, defaultMode = ExerciseMode.HOME_WORKOUT)
+        }
+        repository.setWeekSchedule(schedule)
+        repository.setAutoModeByDayEnabled(enabled = true, seedMode = null)
+        repository.setExerciseMode(ExerciseMode.OFFICE)
+        repository.setModeOverrideForToday(ExerciseMode.OFFICE)
+        advanceUntilIdle()
+
+        viewModel.dismissWorkEnded()
+        advanceUntilIdle()
+
+        assertEquals(ExerciseMode.HOME_WORKOUT, repository.exerciseMode.first())
 
         collectors.forEach { it.cancel() }
     }

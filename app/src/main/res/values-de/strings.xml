@@ -213,7 +213,10 @@
     <string name="stats_total_reps">Wiederholungen gesamt</string>
     <string name="stats_current_streak">Aktuelle Serie</string>
     <string name="stats_longest_streak">Längste Serie</string>
-    <string name="stats_days">%d Tage</string>
+    <plurals name="stats_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
     <string name="stats_this_week">Diese Woche</string>
     <string name="stats_breaks_this_week">Pausen diese Woche</string>
     <string name="stats_average_per_day">Pausen Ø/Tag</string>
@@ -221,11 +224,21 @@
     <string name="stats_reps_average_per_day">Wiederholungen Ø/Tag</string>
     <string name="stats_last_week_format">%1$s (Vorwoche: %2$s)</string>
     <string name="stats_favorite_exercise">Häufigste Übung</string>
-    <string name="stats_times_format">%d-mal</string>
+    <plurals name="stats_times_format">
+        <item quantity="one">%d-mal</item>
+        <item quantity="other">%d-mal</item>
+    </plurals>
     <string name="stats_exercise_distribution">Übungsverteilung</string>
-    <string name="stats_exercise_detail">%1$d-mal / %2$d Wdh.</string>
+    <plurals name="stats_reps_count">
+        <item quantity="one">%d Wdh.</item>
+        <item quantity="other">%d Wdh.</item>
+    </plurals>
+    <string name="stats_exercise_detail">%1$s / %2$s</string>
     <string name="stats_recent_activity">Letzte Aktivität</string>
-    <string name="stats_breaks_count">%d Pausen</string>
+    <plurals name="stats_breaks_count">
+        <item quantity="one">%d Pause</item>
+        <item quantity="other">%d Pausen</item>
+    </plurals>
     <string name="stats_no_data">Noch keine Daten. Schließe deine erste Pause ab!</string>
 
     <!-- Statistics Settings -->

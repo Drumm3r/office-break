@@ -213,7 +213,10 @@
     <string name="stats_total_reps">Total reps</string>
     <string name="stats_current_streak">Current streak</string>
     <string name="stats_longest_streak">Longest streak</string>
-    <string name="stats_days">%d days</string>
+    <plurals name="stats_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     <string name="stats_this_week">This Week</string>
     <string name="stats_breaks_this_week">Breaks this week</string>
     <string name="stats_average_per_day">Breaks avg/day</string>
@@ -221,11 +224,21 @@
     <string name="stats_reps_average_per_day">Reps avg/day</string>
     <string name="stats_last_week_format">%1$s (last week: %2$s)</string>
     <string name="stats_favorite_exercise">Most Frequent Exercise</string>
-    <string name="stats_times_format">%d times</string>
+    <plurals name="stats_times_format">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d times</item>
+    </plurals>
     <string name="stats_exercise_distribution">Exercise Distribution</string>
-    <string name="stats_exercise_detail">%1$d times / %2$d reps</string>
+    <plurals name="stats_reps_count">
+        <item quantity="one">%d rep</item>
+        <item quantity="other">%d reps</item>
+    </plurals>
+    <string name="stats_exercise_detail">%1$s / %2$s</string>
     <string name="stats_recent_activity">Recent Activity</string>
-    <string name="stats_breaks_count">%d breaks</string>
+    <plurals name="stats_breaks_count">
+        <item quantity="one">%d break</item>
+        <item quantity="other">%d breaks</item>
+    </plurals>
     <string name="stats_no_data">No data yet. Complete your first break!</string>
 
     <!-- Statistics Settings -->
