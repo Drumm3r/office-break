@@ -57,6 +57,7 @@ import de.mysportsmate.officebreak.ui.components.ConfirmationDialog
 import de.mysportsmate.officebreak.ui.components.CountdownDisplay
 import de.mysportsmate.officebreak.ui.components.DonationPromptDialog
 import de.mysportsmate.officebreak.ui.components.DynamicIncreaseDialog
+import de.mysportsmate.officebreak.ui.components.ExactAlarmHint
 import de.mysportsmate.officebreak.ui.components.ExerciseDialog
 import de.mysportsmate.officebreak.ui.components.IdleTimerPanel
 import de.mysportsmate.officebreak.ui.components.RUNNING_CONTROLS_SPACING
@@ -529,38 +530,43 @@ fun TimerScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 } else if (timerState is TimerState.Idle) {
-                    Row(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(8.dp),
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.End,
                     ) {
-                        IconButton(onClick = { showStats = true }) {
-                            Icon(
-                                imageVector = Icons.Default.BarChart,
-                                contentDescription = stringResource(R.string.stats_title),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
+                        Row(modifier = Modifier.padding(8.dp)) {
+                            IconButton(onClick = { showStats = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.BarChart,
+                                    contentDescription = stringResource(R.string.stats_title),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            IconButton(onClick = { showAchievements = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.EmojiEvents,
+                                    contentDescription = stringResource(R.string.achievements_title),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            IconButton(onClick = { showExerciseSettings = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.FitnessCenter,
+                                    contentDescription = stringResource(R.string.exercises_title),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            IconButton(onClick = { showSettings = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.settings_title),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
                         }
-                        IconButton(onClick = { showAchievements = true }) {
-                            Icon(
-                                imageVector = Icons.Default.EmojiEvents,
-                                contentDescription = stringResource(R.string.achievements_title),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        IconButton(onClick = { showExerciseSettings = true }) {
-                            Icon(
-                                imageVector = Icons.Default.FitnessCenter,
-                                contentDescription = stringResource(R.string.exercises_title),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        IconButton(onClick = { showSettings = true }) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = stringResource(R.string.settings_title),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
+                        // Shown here too: after onboarding or an update, nobody opens the settings.
+                        if (workScheduleEnabled) {
+                            ExactAlarmHint(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
                         }
                     }
                 }
