@@ -5,8 +5,8 @@ import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -76,10 +75,10 @@ class MainActivity : ComponentActivity() {
             OfficeBreakTheme(darkTheme = darkTheme) {
                 val windowBackground = MaterialTheme.colorScheme.background.toArgb()
 
-                // The parameterless enableEdgeToEdge() follows the system night mode, and the
-                // platform window background follows the system night mode too. Both have to follow the in-app
-                // theme, otherwise a forced dark theme shows light system bar areas.
-                DisposableEffect(darkTheme, windowBackground) {
+                // The parameterless enableEdgeToEdge() and the platform window background both
+                // follow the system night mode. They have to follow the in-app theme, otherwise
+                // a theme that differs from the system shows wrong system bar colors.
+                LaunchedEffect(darkTheme, windowBackground) {
                     val barStyle = if (darkTheme) {
                         SystemBarStyle.dark(Color.TRANSPARENT)
                     } else {
@@ -87,7 +86,6 @@ class MainActivity : ComponentActivity() {
                     }
                     enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
                     window.setBackgroundDrawable(windowBackground.toDrawable())
-                    onDispose {}
                 }
 
                 when (onboardingCompleted) {
