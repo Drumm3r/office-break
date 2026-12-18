@@ -271,6 +271,7 @@ class TimerViewModel @JvmOverloads constructor(
             dismissed = dismissed,
             timerActive = busy,
             nowMillis = System.currentTimeMillis(),
+            donationsEnabled = de.mysportsmate.officebreak.BuildConfig.DONATIONS_ENABLED,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 

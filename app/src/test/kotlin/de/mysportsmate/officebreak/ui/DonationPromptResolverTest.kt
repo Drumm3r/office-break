@@ -19,6 +19,7 @@ class DonationPromptResolverTest {
         dismissed: Boolean = false,
         timerActive: Boolean = false,
         nowMillis: Long,
+        donationsEnabled: Boolean = true,
     ): Boolean = DonationPromptResolver.shouldShow(
         installTimestamp = installTimestamp,
         lastShown = lastShown,
@@ -27,7 +28,13 @@ class DonationPromptResolverTest {
         nowMillis = nowMillis,
         initialThresholdDays = initialDays,
         snoozeDays = snoozeDays,
+        donationsEnabled = donationsEnabled,
     )
+
+    @Test
+    fun `never shows when donations are disabled for the build`() {
+        assertFalse(shouldShow(nowMillis = daysFromInstall(365), donationsEnabled = false))
+    }
 
     @Test
     fun `fresh install with no history does not show at day 0`() {

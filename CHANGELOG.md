@@ -20,6 +20,7 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Changed
 
+- **No donation link in the Google Play build** — Google Play's payments policy only allows donations outside Play Billing for tax-exempt charities. A new per-flavor build flag `DONATIONS_ENABLED` (`true` for `fdroid`, `false` for `gplay`) hides the "Support the project" Ko-fi row in the settings, the donation prompt on the timer screen and its developer-mode reset in the Google Play build. The F-Droid build is unchanged.
 - **Work-start reminder at work start** — The reminder now fires at the configured work start instead of 10 minutes later, so the time in the settings is the time of the notification. To be reminded later, set a later work start.
 - **Exact alarm hint on the start screen** — The hint asking for the "Alarms & reminders" access is also shown on the start screen below the icon bar while the work schedule is on and the access is missing, so it is not missed after onboarding or an update.
 - **Compact start screen (OB-2)** — The idle timer screen no longer opens with all sliders. It shows the break interval as a tappable summary card (e.g. "45 min · 8–12 reps") and a large round Start button the size and position of the countdown ring, so starting turns the button into the ring in place. Tapping the card expands the full settings with the regular Start button; the expanded state is not remembered. With no interval set the settings stay open. Running, paused, expired and end-of-shift screens are unchanged.

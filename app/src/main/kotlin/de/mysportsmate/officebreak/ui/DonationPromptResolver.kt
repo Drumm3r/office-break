@@ -13,7 +13,9 @@ object DonationPromptResolver {
         nowMillis: Long,
         initialThresholdDays: Long = SettingsRepository.DONATION_PROMPT_INITIAL_DAYS,
         snoozeDays: Long = SettingsRepository.DONATION_PROMPT_SNOOZE_DAYS,
+        donationsEnabled: Boolean = true,
     ): Boolean {
+        if (!donationsEnabled) return false
         if (dismissed) return false
         if (timerActive) return false
         if (installTimestamp <= 0L) return false

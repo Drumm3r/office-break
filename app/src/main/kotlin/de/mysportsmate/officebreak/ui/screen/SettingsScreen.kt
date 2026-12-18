@@ -235,35 +235,37 @@ fun SettingsScreen(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onOpenKofi)
-                    .padding(vertical = 12.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Favorite,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.settings_support_project),
-                        style = MaterialTheme.typography.bodyLarge,
+            if (BuildConfig.DONATIONS_ENABLED) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onOpenKofi)
+                        .padding(vertical = 12.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Favorite,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
                     )
-                    Text(
-                        text = stringResource(R.string.settings_support_project_summary),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_support_project),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_support_project_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(16.dp))
-            HorizontalDivider()
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider()
+                Spacer(modifier = Modifier.height(16.dp))
+            }
 
             Text(
                 text = stringResource(R.string.settings_language),
@@ -636,14 +638,16 @@ fun SettingsScreen(
                         .semantics { heading() },
                 )
 
-                DevModeActionRow(
-                    title = stringResource(R.string.dev_reset_donation),
-                    summary = stringResource(R.string.dev_reset_donation_summary),
-                    onClick = {
-                        onResetDonationPrompt()
-                        showToast(devResetDoneToast)
-                    },
-                )
+                if (BuildConfig.DONATIONS_ENABLED) {
+                    DevModeActionRow(
+                        title = stringResource(R.string.dev_reset_donation),
+                        summary = stringResource(R.string.dev_reset_donation_summary),
+                        onClick = {
+                            onResetDonationPrompt()
+                            showToast(devResetDoneToast)
+                        },
+                    )
+                }
 
                 DevModeActionRow(
                     title = stringResource(R.string.dev_reset_onboarding),
