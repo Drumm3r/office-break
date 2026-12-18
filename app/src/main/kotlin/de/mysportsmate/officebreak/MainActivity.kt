@@ -5,10 +5,12 @@ import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,12 +18,15 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mysportsmate.officebreak.data.SettingsRepository
 import de.mysportsmate.officebreak.locale.LocaleHelper
@@ -61,13 +66,28 @@ class MainActivity : ComponentActivity() {
                 currentLanguage = language
             }
 
-            OfficeBreakTheme(
-                darkTheme = when (themeMode) {
-                    SettingsRepository.THEME_DARK -> true
-                    SettingsRepository.THEME_LIGHT -> false
-                    else -> isSystemInDarkTheme()
-                },
-            ) {
+            val darkTheme = when (themeMode) {
+                SettingsRepository.THEME_DARK -> true
+                SettingsRepository.THEME_LIGHT -> false
+                else -> isSystemInDarkTheme()
+            }
+
+            OfficeBreakTheme(darkTheme = darkTheme) {
+                val windowBackground = MaterialTheme.colorScheme.background.toArgb()
+
+                // The parameterless enableEdgeToEdge() and the platform window background both
+                // follow the system night mode. They have to follow the in-app theme, otherwise
+                // a theme that differs from the system shows wrong system bar colors.
+                LaunchedEffect(darkTheme, windowBackground) {
+                    val barStyle = if (darkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    }
+                    enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+                    window.setBackgroundDrawable(windowBackground.toDrawable())
+                }
+
                 when (onboardingCompleted) {
                     null -> Box(
                         modifier = Modifier.fillMaxSize(),

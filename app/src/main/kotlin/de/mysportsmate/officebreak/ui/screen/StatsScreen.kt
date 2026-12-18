@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +41,7 @@ import de.mysportsmate.officebreak.ui.theme.OfficeBreakTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.time.temporal.ChronoUnit
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -116,11 +118,11 @@ fun StatsScreen(
                     )
                     StatRow(
                         label = stringResource(R.string.stats_current_streak),
-                        value = stringResource(R.string.stats_days, snapshot.currentStreakDays),
+                        value = pluralStringResource(R.plurals.stats_days, snapshot.currentStreakDays, snapshot.currentStreakDays),
                     )
                     StatRow(
                         label = stringResource(R.string.stats_longest_streak),
-                        value = stringResource(R.string.stats_days, snapshot.longestStreakDays),
+                        value = pluralStringResource(R.plurals.stats_days, snapshot.longestStreakDays, snapshot.longestStreakDays),
                     )
                 }
             }
@@ -214,7 +216,7 @@ fun StatsScreen(
                         if (favorite != null) {
                             StatRow(
                                 label = ExerciseConfig.resolveDisplayName(context, favorite.key),
-                                value = stringResource(R.string.stats_times_format, favorite.value),
+                                value = pluralStringResource(R.plurals.stats_times_format, favorite.value, favorite.value),
                             )
                         }
                     }
@@ -244,7 +246,11 @@ fun StatsScreen(
                                 val reps = snapshot.perExerciseReps[name] ?: 0
                                 StatRow(
                                     label = ExerciseConfig.resolveDisplayName(context, name),
-                                    value = stringResource(R.string.stats_exercise_detail, count, reps),
+                                    value = stringResource(
+                                        R.string.stats_exercise_detail,
+                                        pluralStringResource(R.plurals.stats_times_format, count, count),
+                                        pluralStringResource(R.plurals.stats_reps_count, reps, reps),
+                                    ),
                                 )
                             }
                     }
@@ -279,7 +285,7 @@ fun StatsScreen(
                             val count = recordsByDay[date.toString()]?.size ?: 0
                             StatRow(
                                 label = date.format(dateFormatter),
-                                value = stringResource(R.string.stats_breaks_count, count),
+                                value = pluralStringResource(R.plurals.stats_breaks_count, count, count),
                             )
                         }
                     }
@@ -309,36 +315,62 @@ internal fun computeWeeklyAggregates(
     val weekStart = today.minusDays(6)
     val lastWeekStart = today.minusDays(13)
     val lastWeekEnd = today.minusDays(7)
-    val thisWeekRecords = breakRecords.filter {
+    val datedRecords = breakRecords.mapNotNull { record ->
         try {
-            val date = LocalDate.parse(it.dateString)
-            !date.isBefore(weekStart) && !date.isAfter(today)
+            LocalDate.parse(record.dateString) to record
         } catch (_: Exception) {
-            false
+            null
         }
     }
-    val lastWeekRecords = breakRecords.filter {
-        try {
-            val date = LocalDate.parse(it.dateString)
-            !date.isBefore(lastWeekStart) && !date.isAfter(lastWeekEnd)
-        } catch (_: Exception) {
-            false
-        }
-    }
+    val firstRecordDate = datedRecords.minOfOrNull { it.first }
+    val thisWeekRecords = datedRecords
+        .filter { (date, _) -> !date.isBefore(weekStart) && !date.isAfter(today) }
+        .map { it.second }
+    val lastWeekRecords = datedRecords
+        .filter { (date, _) -> !date.isBefore(lastWeekStart) && !date.isAfter(lastWeekEnd) }
+        .map { it.second }
     val breaksThisWeek = thisWeekRecords.size
     val repsThisWeek = thisWeekRecords.sumOf { it.reps }
     val breaksLastWeek = lastWeekRecords.size
     val repsLastWeek = lastWeekRecords.sumOf { it.reps }
+    val thisWeekDays = trackedDaysInWindow(firstRecordDate, weekStart, today)
+    val lastWeekDays = trackedDaysInWindow(firstRecordDate, lastWeekStart, lastWeekEnd)
+
     return WeeklyAggregates(
         thisWeekBreaks = breaksThisWeek,
         thisWeekReps = repsThisWeek,
-        thisWeekBreaksAvg = if (breaksThisWeek > 0) "%.1f".format(breaksThisWeek.toFloat() / 7f) else "0",
-        thisWeekRepsAvg = if (repsThisWeek > 0) "%.1f".format(repsThisWeek.toFloat() / 7f) else "0",
+        thisWeekBreaksAvg = formatAverage(breaksThisWeek, thisWeekDays),
+        thisWeekRepsAvg = formatAverage(repsThisWeek, thisWeekDays),
         lastWeekBreaks = breaksLastWeek,
         lastWeekReps = repsLastWeek,
-        lastWeekBreaksAvg = if (breaksLastWeek > 0) "%.1f".format(breaksLastWeek.toFloat() / 7f) else "0",
-        lastWeekRepsAvg = if (repsLastWeek > 0) "%.1f".format(repsLastWeek.toFloat() / 7f) else "0",
+        lastWeekBreaksAvg = formatAverage(breaksLastWeek, lastWeekDays),
+        lastWeekRepsAvg = formatAverage(repsLastWeek, lastWeekDays),
     )
+}
+
+/**
+ * Days of the window [windowStart, windowEnd] that lie on or after the first recorded break.
+ * Days before the first break would otherwise dilute the average during the first week of use.
+ */
+internal fun trackedDaysInWindow(
+    firstRecordDate: LocalDate?,
+    windowStart: LocalDate,
+    windowEnd: LocalDate,
+): Long {
+    if (firstRecordDate == null || firstRecordDate.isAfter(windowEnd)) {
+        return 0L
+    }
+    val effectiveStart = if (firstRecordDate.isAfter(windowStart)) firstRecordDate else windowStart
+
+    return ChronoUnit.DAYS.between(effectiveStart, windowEnd) + 1
+}
+
+internal fun formatAverage(total: Int, days: Long): String {
+    if (total <= 0 || days <= 0L) {
+        return "0"
+    }
+
+    return "%.1f".format(total.toFloat() / days)
 }
 
 @Composable
