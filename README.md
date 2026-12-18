@@ -37,6 +37,7 @@ Android app for regular movement breaks at the office. Set a timer, start it, an
 - Data export and import via JSON backup (SAF integration)
 - Imprint and Privacy policy links in Settings
 - Google Play build only -- toggle in Settings to disable Android Auto Backup to Google Drive
+- F-Droid build only -- "Support the project" link and occasional donation prompt (Ko-fi); hidden in the Google Play build (`DONATIONS_ENABLED` build flag per flavor)
 - Onboarding flow for first-time users
 - Theme switcher (System, Light, Dark)
 - Language switcher (German, English, System)

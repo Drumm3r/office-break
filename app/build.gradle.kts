@@ -75,9 +75,12 @@ android {
         create("fdroid") {
             dimension = "distribution"
             isDefault = true
+            buildConfigField("boolean", "DONATIONS_ENABLED", "true")
         }
         create("gplay") {
             dimension = "distribution"
+            // Google Play payments policy: no external donation links for non-charities
+            buildConfigField("boolean", "DONATIONS_ENABLED", "false")
         }
     }
 
