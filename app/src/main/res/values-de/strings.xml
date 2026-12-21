@@ -130,6 +130,9 @@
     <string name="add_exercise">Hinzufügen</string>
     <string name="exercise_duplicate_name">Diese Übung gibt es bereits</string>
     <string name="remove_exercise">Entfernen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="remove_exercise_confirm_title">„%s“ entfernen?</string>
+    <string name="remove_exercise_confirm_message">Die Übung wird aus dieser Liste entfernt.</string>
 
     <!-- Home Workout Übungen -->
     <string name="exercise_push_ups">Liegestütze</string>
@@ -365,9 +368,15 @@
 
     <!-- Widget -->
     <string name="widget_description">Pausen-Statistiken und Timer auf einen Blick</string>
-    <string name="widget_today_breaks">%d Pausen heute</string>
+    <plurals name="widget_today_breaks">
+        <item quantity="one">%d Pause heute</item>
+        <item quantity="other">%d Pausen heute</item>
+    </plurals>
     <string name="widget_today_no_breaks">Noch keine Pausen</string>
-    <string name="widget_streak">%d Tage Serie</string>
+    <plurals name="widget_streak">
+        <item quantity="one">%d Tag Serie</item>
+        <item quantity="other">%d Tage Serie</item>
+    </plurals>
     <string name="widget_no_streak">Keine Serie</string>
     <string name="widget_timer_idle">Timer nicht aktiv</string>
     <string name="widget_timer_running">Timer läuft</string>

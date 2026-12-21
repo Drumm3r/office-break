@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +33,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -74,6 +76,43 @@ fun ExerciseSettingsScreen(
 
     var newExerciseName by rememberSaveable { mutableStateOf("") }
     val listState = remember(exerciseMode) { LazyListState() }
+    // Remembered by name: an index could point at another exercise once the list changes
+    var pendingRemovalName by rememberSaveable(exerciseMode) { mutableStateOf<String?>(null) }
+
+    pendingRemovalName?.let { name ->
+        val index = exercises.indexOfFirst { it.name == name }
+        if (index < 0) {
+            pendingRemovalName = null
+        } else {
+            AlertDialog(
+                onDismissRequest = { pendingRemovalName = null },
+                title = {
+                    Text(
+                        text = stringResource(
+                            R.string.remove_exercise_confirm_title,
+                            exercises[index].displayName(LocalContext.current),
+                        ),
+                    )
+                },
+                text = { Text(text = stringResource(R.string.remove_exercise_confirm_message)) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            pendingRemovalName = null
+                            onRemove(index)
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.remove_exercise))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingRemovalName = null }) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+            )
+        }
+    }
 
     LaunchedEffect(Unit) {
         successEvents.collect { newExerciseName = "" }
@@ -214,7 +253,7 @@ fun ExerciseSettingsScreen(
                         exercise = exercise,
                         canDelete = exercises.size > 1,
                         onToggle = { onToggle(originalIndex) },
-                        onRemove = { onRemove(originalIndex) },
+                        onRemove = { pendingRemovalName = exercise.name },
                     )
                 }
             }

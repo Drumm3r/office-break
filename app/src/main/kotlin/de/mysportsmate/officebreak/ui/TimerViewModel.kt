@@ -181,9 +181,6 @@ class TimerViewModel @JvmOverloads constructor(
     val dynamicIncreaseEnabled: StateFlow<Boolean> = repository.dynamicIncreaseEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsRepository.DEFAULT_DYNAMIC_INCREASE_ENABLED)
 
-    private val breaksSinceLastIncrease: StateFlow<Int> = repository.breaksSinceLastIncrease
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsRepository.DEFAULT_BREAKS_SINCE_LAST_INCREASE)
-
     private val _dynamicIncreaseOffer = MutableStateFlow<DynamicIncreaseOffer?>(null)
     val dynamicIncreaseOffer: StateFlow<DynamicIncreaseOffer?> = _dynamicIncreaseOffer.asStateFlow()
 
@@ -850,8 +847,8 @@ class TimerViewModel @JvmOverloads constructor(
 
                 if (dynamicIncreaseEnabled.value) {
                     try {
-                        val newCount = breaksSinceLastIncrease.value + 1
-                        repository.setBreaksSinceLastIncrease(newCount)
+                        // Count on the stored value: nothing collects it, so a WhileSubscribed StateFlow would stay at 0
+                        val newCount = repository.incrementBreaksSinceLastIncrease()
 
                         if (newCount >= computeIncreaseThreshold()) {
                             val offer = computeIncreaseOffer()

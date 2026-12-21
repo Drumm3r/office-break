@@ -1291,6 +1291,47 @@ class TimerViewModelTest {
     }
 
     @Test
+    fun `onExerciseDone keeps counting breaks across breaks`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        viewModel.setMinutes(15)
+        advanceUntilIdle()
+
+        repeat(3) {
+            viewModel.onTimerExpired()
+            advanceUntilIdle()
+            viewModel.onExerciseDone()
+            advanceUntilIdle()
+        }
+
+        assertEquals(3, repository.breaksSinceLastIncrease.first())
+        assertNull(viewModel.dynamicIncreaseOffer.value)
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
+    fun `onExerciseDone shows offer when the stored counter reaches the threshold`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        viewModel.setMinutes(15)
+        // Threshold for 15 min = (480 / 15) * 3 = 96
+        repository.setBreaksSinceLastIncrease(95)
+        advanceUntilIdle()
+
+        viewModel.onTimerExpired()
+        advanceUntilIdle()
+        viewModel.onExerciseDone()
+        advanceUntilIdle()
+
+        assertNotNull(viewModel.dynamicIncreaseOffer.value)
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
     fun `onExerciseDone does not show offer when dynamic increase disabled`() = runTest {
         val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
         advanceUntilIdle()

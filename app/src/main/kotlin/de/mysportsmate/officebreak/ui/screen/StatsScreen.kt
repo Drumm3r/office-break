@@ -95,6 +95,9 @@ fun StatsScreen(
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
+            val today = LocalDate.now()
+            val activeStreak = snapshot.activeStreakDays(today)
+
             // Overview section
             Text(
                 text = stringResource(R.string.stats_overview),
@@ -118,7 +121,7 @@ fun StatsScreen(
                     )
                     StatRow(
                         label = stringResource(R.string.stats_current_streak),
-                        value = pluralStringResource(R.plurals.stats_days, snapshot.currentStreakDays, snapshot.currentStreakDays),
+                        value = pluralStringResource(R.plurals.stats_days, activeStreak, activeStreak),
                     )
                     StatRow(
                         label = stringResource(R.string.stats_longest_streak),
@@ -132,7 +135,6 @@ fun StatsScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // This week section
-            val today = LocalDate.now()
             val weekAggregates = remember(breakRecords, today) {
                 computeWeeklyAggregates(breakRecords, today)
             }
@@ -415,6 +417,7 @@ private fun StatsScreenPreview() {
                 totalBreaksAllTime = 42,
                 totalRepsAllTime = 520,
                 currentStreakDays = 5,
+                lastBreakDateString = today.toString(),
                 longestStreakDays = 12,
                 perExerciseCounts = mapOf("Push Ups" to 15, "Squats" to 12, "Lunges" to 10),
                 perExerciseReps = mapOf("Push Ups" to 180, "Squats" to 150, "Lunges" to 120),

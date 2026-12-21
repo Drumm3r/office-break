@@ -53,8 +53,10 @@ class OfficeBreakWidget : GlanceAppWidget() {
             }
         } ?: emptyList()
 
-        val today = LocalDate.now().toString()
+        val todayDate = LocalDate.now()
+        val today = todayDate.toString()
         val todayBreaks = breakRecords.count { it.dateString == today }
+        val activeStreak = snapshot.activeStreakDays(todayDate)
 
         val settingsPrefs = context.dataStore.data.first()
         val language = settingsPrefs[SettingsRepository.KEY_LANGUAGE] ?: SettingsRepository.LANGUAGE_SYSTEM
@@ -77,7 +79,7 @@ class OfficeBreakWidget : GlanceAppWidget() {
             WidgetContent(
                 context = localizedContext,
                 todayBreaks = todayBreaks,
-                currentStreak = snapshot.currentStreakDays,
+                currentStreak = activeStreak,
                 timerStatus = display.status,
                 remainingSeconds = display.remainingSeconds,
             )
