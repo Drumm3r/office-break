@@ -6,6 +6,7 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Fixed
 
+- **Dynamic difficulty increase never appeared** — The break counter for the increase offer was read through a state flow nobody subscribed to, so it always read 0 and every break stored 1 again. The threshold (at least 5 breaks) was never reached. The counter is now read from the stored settings. Unit tests cover counting across breaks and the offer at the threshold.
 - **Broken streak still shown as running** — The current streak was only recalculated when a break was recorded, so the statistics and the widget kept showing the old value on days without a break. Both now show 0 days / "No streak" when the last break is older than yesterday. The longest streak and the streak achievements are unchanged. Unit tests cover the new check.
 - **"1 breaks today" / "1 Tage Serie" in the widget** — The widget's break count and streak now use plural resources.
 - **Share button squashed in the achievement dialog in landscape** — The dialog content did not fit the landscape height, so the "Share" button collapsed to an empty outline. The content now scrolls.
