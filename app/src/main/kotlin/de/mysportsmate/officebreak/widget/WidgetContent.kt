@@ -115,7 +115,7 @@ fun WidgetContent(
                 ) {
                     Text(
                         text = if (todayBreaks > 0) {
-                            context.getString(R.string.widget_today_breaks, todayBreaks)
+                            context.resources.getQuantityString(R.plurals.widget_today_breaks, todayBreaks, todayBreaks)
                         } else {
                             context.getString(R.string.widget_today_no_breaks)
                         },
@@ -130,7 +130,7 @@ fun WidgetContent(
 
                     Text(
                         text = if (currentStreak > 0) {
-                            context.getString(R.string.widget_streak, currentStreak)
+                            context.resources.getQuantityString(R.plurals.widget_streak, currentStreak, currentStreak)
                         } else {
                             context.getString(R.string.widget_no_streak)
                         },

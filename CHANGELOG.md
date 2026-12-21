@@ -6,6 +6,10 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Fixed
 
+- **Broken streak still shown as running** — The current streak was only recalculated when a break was recorded, so the statistics and the widget kept showing the old value on days without a break. Both now show 0 days / "No streak" when the last break is older than yesterday. The longest streak and the streak achievements are unchanged. Unit tests cover the new check.
+- **"1 breaks today" / "1 Tage Serie" in the widget** — The widget's break count and streak now use plural resources.
+- **Share button squashed in the achievement dialog in landscape** — The dialog content did not fit the landscape height, so the "Share" button collapsed to an empty outline. The content now scrolls.
+- **Exercise removed with a single tap** — The remove button in the exercise settings deleted the exercise right away, without a way back. It now asks for confirmation first.
 - **Manual mode stayed active after Stop until the app was reopened** — Stopping the timer or dismissing the end-of-shift screen cleared today's manual mode override, but the weekday's planned mode was only applied again on the next app foreground. Starting again right after Stop still used the manually picked mode. The planned mode is now applied right away when the override is cleared.
 - **Light system bars with the in-app dark theme** — `enableEdgeToEdge()` and the platform window theme followed the system night mode, not the theme picked in the app. With the app forced to dark on a light system, the status and navigation bar areas stayed white; with the app forced to light on a dark system, the status bar icons were white on a light background. The bar style and the window background now follow the in-app theme, and a night variant of the window theme matches the cold start to the system mode.
 - **"1 days", "1 times", "1 breaks" in the statistics** — Streak days, exercise counts, reps and daily break counts now use plural resources ("1 day" / "1 Tag", "1 break" / "1 Pause").

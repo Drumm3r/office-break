@@ -130,6 +130,8 @@
     <string name="add_exercise">Add</string>
     <string name="exercise_duplicate_name">This exercise already exists</string>
     <string name="remove_exercise">Remove</string>
+    <string name="remove_exercise_confirm_title">Remove “%s”?</string>
+    <string name="remove_exercise_confirm_message">The exercise will be removed from this list.</string>
 
     <!-- Home Workout exercises -->
     <string name="exercise_push_ups">Push Ups</string>
@@ -365,9 +367,15 @@
 
     <!-- Widget -->
     <string name="widget_description">Shows your break stats and timer at a glance</string>
-    <string name="widget_today_breaks">%d breaks today</string>
+    <plurals name="widget_today_breaks">
+        <item quantity="one">%d break today</item>
+        <item quantity="other">%d breaks today</item>
+    </plurals>
     <string name="widget_today_no_breaks">No breaks yet</string>
-    <string name="widget_streak">%d day streak</string>
+    <plurals name="widget_streak">
+        <item quantity="one">%d day streak</item>
+        <item quantity="other">%d day streak</item>
+    </plurals>
     <string name="widget_no_streak">No streak</string>
     <string name="widget_timer_idle">Timer not running</string>
     <string name="widget_timer_running">Timer is running</string>
