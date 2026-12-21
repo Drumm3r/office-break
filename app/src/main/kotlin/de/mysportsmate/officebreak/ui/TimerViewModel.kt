@@ -826,13 +826,13 @@ class TimerViewModel @JvmOverloads constructor(
     }
 
     fun onExerciseDone() {
-        breakAcknowledged = true
         val exercise = _currentExercise.value
         val reps = _currentReps.value
         _currentExercise.value = null
         _currentReps.value = null
 
         if (exercise != null && reps != null) {
+            breakAcknowledged = true
             viewModelScope.launch {
                 try {
                     val enabled = statsRepository.trackingEnabled.first()

@@ -1352,6 +1352,17 @@ class TimerViewModelTest {
         advanceUntilIdle()
 
         assertNull(viewModel.currentExercise.value)
+        assertNotNull(viewModel.dynamicIncreaseOffer.value)
+
+        // A second "Done!" must not count another break
+        viewModel.onExerciseDone()
+        advanceUntilIdle()
+
+        assertEquals(96, repository.breaksSinceLastIncrease.first())
+        statsRepository.statsSnapshot.test {
+            assertEquals(1, awaitItem().totalBreaksAllTime)
+            cancelAndConsumeRemainingEvents()
+        }
 
         collectors.forEach { it.cancel() }
     }
