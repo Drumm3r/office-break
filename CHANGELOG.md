@@ -6,6 +6,7 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Fixed
 
+- **Break dialog came back after "Done!" while the increase offer was open** — With a pending "increase difficulty?" offer the timer stays expired until the offer is answered. When the screen was recreated in that state (font size, system theme or language change), a new exercise was picked and the break dialog appeared again; confirming it counted a second break. An acknowledged break is now remembered until the timer runs again. Unit tests cover both cases.
 - **Dynamic difficulty increase never appeared** — The break counter for the increase offer was read through a state flow nobody subscribed to, so it always read 0 and every break stored 1 again. The threshold (at least 5 breaks) was never reached. The counter is now read from the stored settings. Unit tests cover counting across breaks and the offer at the threshold.
 - **Broken streak still shown as running** — The current streak was only recalculated when a break was recorded, so the statistics and the widget kept showing the old value on days without a break. Both now show 0 days / "No streak" when the last break is older than yesterday. The longest streak and the streak achievements are unchanged. Unit tests cover the new check.
 - **"1 breaks today" / "1 Tage Serie" in the widget** — The widget's break count and streak now use plural resources.

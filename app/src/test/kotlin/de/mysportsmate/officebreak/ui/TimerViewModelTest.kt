@@ -1332,6 +1332,55 @@ class TimerViewModelTest {
     }
 
     @Test
+    fun `onTimerExpired does not offer a second break while the increase offer is open`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        viewModel.setMinutes(15)
+        repository.setBreaksSinceLastIncrease(95)
+        timerStateHolder.update(TimerState.Expired)
+        advanceUntilIdle()
+
+        viewModel.onTimerExpired()
+        advanceUntilIdle()
+        viewModel.onExerciseDone()
+        advanceUntilIdle()
+        assertNotNull(viewModel.dynamicIncreaseOffer.value)
+
+        // The recreated screen reports the still expired timer again
+        viewModel.onTimerExpired()
+        advanceUntilIdle()
+
+        assertNull(viewModel.currentExercise.value)
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
+    fun `onTimerExpired offers a break again after the timer ran in between`() = runTest {
+        val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
+        advanceUntilIdle()
+
+        timerStateHolder.update(TimerState.Expired)
+        advanceUntilIdle()
+        viewModel.onTimerExpired()
+        advanceUntilIdle()
+        viewModel.onExerciseDone()
+        advanceUntilIdle()
+
+        timerStateHolder.update(TimerState.Running(remainingSeconds = 10, totalSeconds = 60))
+        advanceUntilIdle()
+        timerStateHolder.update(TimerState.Expired)
+        advanceUntilIdle()
+        viewModel.onTimerExpired()
+        advanceUntilIdle()
+
+        assertNotNull(viewModel.currentExercise.value)
+
+        collectors.forEach { it.cancel() }
+    }
+
+    @Test
     fun `onExerciseDone does not show offer when dynamic increase disabled`() = runTest {
         val collectors = collectAllFlows().map { flow -> launch { flow.collect {} } }
         advanceUntilIdle()

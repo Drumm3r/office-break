@@ -181,6 +181,8 @@ class TimerViewModel @JvmOverloads constructor(
     val dynamicIncreaseEnabled: StateFlow<Boolean> = repository.dynamicIncreaseEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsRepository.DEFAULT_DYNAMIC_INCREASE_ENABLED)
 
+    private var breakAcknowledged = false
+
     private val _dynamicIncreaseOffer = MutableStateFlow<DynamicIncreaseOffer?>(null)
     val dynamicIncreaseOffer: StateFlow<DynamicIncreaseOffer?> = _dynamicIncreaseOffer.asStateFlow()
 
@@ -316,6 +318,9 @@ class TimerViewModel @JvmOverloads constructor(
                 if (state is TimerState.Running) {
                     _currentExercise.value = null
                     _currentReps.value = null
+                }
+                if (state !is TimerState.Expired) {
+                    breakAcknowledged = false
                 }
             }
         }
@@ -804,6 +809,9 @@ class TimerViewModel @JvmOverloads constructor(
 
     fun onTimerExpired() {
         if (_currentExercise.value != null) return
+        // The screen calls this again whenever it is recreated. While an increase offer is open the
+        // timer stays expired, and without this check a second break would be offered and counted.
+        if (breakAcknowledged && timerStateHolder.state.value is TimerState.Expired) return
         viewModelScope.launch {
             val enabledExercises = repository.exercises.first().filter { it.isEnabled }
             val picked = shuffleBag.pick(enabledExercises) ?: return@launch
@@ -818,6 +826,7 @@ class TimerViewModel @JvmOverloads constructor(
     }
 
     fun onExerciseDone() {
+        breakAcknowledged = true
         val exercise = _currentExercise.value
         val reps = _currentReps.value
         _currentExercise.value = null
