@@ -130,6 +130,7 @@
     <string name="add_exercise">Hinzufügen</string>
     <string name="exercise_duplicate_name">Diese Übung gibt es bereits</string>
     <string name="remove_exercise">Entfernen</string>
+    <string name="cancel">Abbrechen</string>
     <string name="remove_exercise_confirm_title">„%s“ entfernen?</string>
     <string name="remove_exercise_confirm_message">Die Übung wird aus dieser Liste entfernt.</string>
 

@@ -76,20 +76,21 @@ fun ExerciseSettingsScreen(
 
     var newExerciseName by rememberSaveable { mutableStateOf("") }
     val listState = remember(exerciseMode) { LazyListState() }
-    var pendingRemovalIndex by rememberSaveable(exerciseMode) { mutableStateOf<Int?>(null) }
+    // Remembered by name: an index could point at another exercise once the list changes
+    var pendingRemovalName by rememberSaveable(exerciseMode) { mutableStateOf<String?>(null) }
 
-    pendingRemovalIndex?.let { index ->
-        val exercise = exercises.getOrNull(index)
-        if (exercise == null) {
-            pendingRemovalIndex = null
+    pendingRemovalName?.let { name ->
+        val index = exercises.indexOfFirst { it.name == name }
+        if (index < 0) {
+            pendingRemovalName = null
         } else {
             AlertDialog(
-                onDismissRequest = { pendingRemovalIndex = null },
+                onDismissRequest = { pendingRemovalName = null },
                 title = {
                     Text(
                         text = stringResource(
                             R.string.remove_exercise_confirm_title,
-                            exercise.displayName(LocalContext.current),
+                            exercises[index].displayName(LocalContext.current),
                         ),
                     )
                 },
@@ -97,7 +98,7 @@ fun ExerciseSettingsScreen(
                 confirmButton = {
                     TextButton(
                         onClick = {
-                            pendingRemovalIndex = null
+                            pendingRemovalName = null
                             onRemove(index)
                         },
                     ) {
@@ -105,8 +106,8 @@ fun ExerciseSettingsScreen(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingRemovalIndex = null }) {
-                        Text(text = stringResource(R.string.reset_confirm_no))
+                    TextButton(onClick = { pendingRemovalName = null }) {
+                        Text(text = stringResource(R.string.cancel))
                     }
                 },
             )
@@ -252,7 +253,7 @@ fun ExerciseSettingsScreen(
                         exercise = exercise,
                         canDelete = exercises.size > 1,
                         onToggle = { onToggle(originalIndex) },
-                        onRemove = { pendingRemovalIndex = originalIndex },
+                        onRemove = { pendingRemovalName = exercise.name },
                     )
                 }
             }

@@ -383,6 +383,17 @@ class SettingsRepository(
         dataStore.edit { it[KEY_BREAKS_SINCE_LAST_INCREASE] = value }
     }
 
+    /** Increments the counter in a single edit, so parallel calls cannot lose an increment. */
+    suspend fun incrementBreaksSinceLastIncrease(): Int {
+        var newCount = 0
+        dataStore.edit { prefs ->
+            newCount = (prefs[KEY_BREAKS_SINCE_LAST_INCREASE] ?: DEFAULT_BREAKS_SINCE_LAST_INCREASE) + 1
+            prefs[KEY_BREAKS_SINCE_LAST_INCREASE] = newCount
+        }
+
+        return newCount
+    }
+
     suspend fun setOnboardingCompleted(completed: Boolean) {
         dataStore.edit { it[KEY_ONBOARDING_COMPLETED] = completed }
     }

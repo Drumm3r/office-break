@@ -431,6 +431,16 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun `incrementBreaksSinceLastIncrease counts up from the stored value`() = runTest {
+        assertEquals(1, repository.incrementBreaksSinceLastIncrease())
+
+        repository.setBreaksSinceLastIncrease(7)
+
+        assertEquals(8, repository.incrementBreaksSinceLastIncrease())
+        assertEquals(8, repository.breaksSinceLastIncrease.first())
+    }
+
+    @Test
     fun `setBreaksSinceLastIncrease persists and re-emits`() = runTest {
         repository.breaksSinceLastIncrease.test {
             assertEquals(0, awaitItem())

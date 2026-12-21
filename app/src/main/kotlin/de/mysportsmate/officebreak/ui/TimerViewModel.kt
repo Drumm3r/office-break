@@ -847,9 +847,8 @@ class TimerViewModel @JvmOverloads constructor(
 
                 if (dynamicIncreaseEnabled.value) {
                     try {
-                        // Read the stored counter: nothing collects it, so a WhileSubscribed StateFlow would stay at 0
-                        val newCount = repository.breaksSinceLastIncrease.first() + 1
-                        repository.setBreaksSinceLastIncrease(newCount)
+                        // Count on the stored value: nothing collects it, so a WhileSubscribed StateFlow would stay at 0
+                        val newCount = repository.incrementBreaksSinceLastIncrease()
 
                         if (newCount >= computeIncreaseThreshold()) {
                             val offer = computeIncreaseOffer()
