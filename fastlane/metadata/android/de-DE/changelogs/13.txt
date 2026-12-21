@@ -1,0 +1,10 @@
+v0.10.0
+
+* Neuer kompakter Startbildschirm mit großem Start-Button
+* Arbeitsbeginn-Erinnerung kommt pünktlich; "Starten" öffnet die App
+* Angebot zur Steigerung der Schwierigkeit funktioniert jetzt
+* Timer läuft nach der Mittagspause auch bei gesperrtem Handy weiter
+* Alarme beachten "Nicht stören" und die App-Lautstärke
+* Serie und Durchschnitte in Statistik und Widget korrigiert
+* Korrekturen bei Zurück-Taste, Querformat und dunklem Design
+* Rückfrage vor dem Entfernen einer Übung
