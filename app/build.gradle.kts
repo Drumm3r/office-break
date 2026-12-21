@@ -105,13 +105,27 @@ configurations.all {
     exclude(group = "io.opencensus")
 }
 
+// The lint tool classpath is resolved separately from the buildscript classpath, so the
+// advisory pins from the root build.gradle.kts have to be repeated here. Build-tooling only.
+configurations.matching { it.name == "androidLintTool" }.configureEach {
+    val lintTool = name
+    listOf(
+        "com.google.guava:guava:33.7.2-jre",
+        "org.apache.commons:commons-lang3:3.18.0",
+        "org.apache.httpcomponents:httpclient:4.5.14",
+        "org.bouncycastle:bcprov-jdk18on:1.85",
+        "org.bouncycastle:bcpkix-jdk18on:1.85",
+        "org.bouncycastle:bcutil-jdk18on:1.85",
+    ).forEach { project.dependencies.constraints.add(lintTool, it) }
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-process:2.11.1")
-    implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")

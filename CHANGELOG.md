@@ -4,6 +4,12 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ## [Unreleased]
 
+### Build
+
+- **Dependency updates (OB-5)** — `core-ktx` 1.19.1 → 1.20.0, `activity-compose` 1.13.0 → 1.13.1. `compose-bom` 2026.11+ and Kotlin 2.5 stay deferred.
+- **Build-tooling advisories pinned (OB-5)** — The Android Gradle Plugin 9.5.3 pulls in libraries with known advisories on the build and lint classpaths (not shipped in the APK). Dependency constraints raise them to the first fixed versions: `guava` 33.7.2-jre ([GHSA-xxph-c9ww-hj94](https://github.com/advisories/GHSA-xxph-c9ww-hj94)), `commons-lang3` 3.18.0 ([GHSA-j288-q9x7-2f5v](https://github.com/advisories/GHSA-j288-q9x7-2f5v)), `jose4j` 0.9.6 ([GHSA-3677-xxcr-wjqv](https://github.com/advisories/GHSA-3677-xxcr-wjqv)), Bouncy Castle `bcprov`/`bcpkix`/`bcutil` 1.85 ([GHSA-9pwp-9qqc-pr26](https://github.com/advisories/GHSA-9pwp-9qqc-pr26), [GHSA-qp49-qgx5-5m26](https://github.com/advisories/GHSA-qp49-qgx5-5m26), [GHSA-wg6q-6289-32hp](https://github.com/advisories/GHSA-wg6q-6289-32hp)), `jdom2` 2.0.6.1 ([GHSA-2363-cqg2-863c](https://github.com/advisories/GHSA-2363-cqg2-863c)) and `httpclient` 4.5.14 on the lint classpath ([GHSA-7r82-7xv7-xcpj](https://github.com/advisories/GHSA-7r82-7xv7-xcpj)). Remove the pins once AGP requires these versions itself.
+- **`gradle/verification-metadata.xml` rebuilt from scratch** on a cold Gradle cache to match (436 components).
+
 ## [v0.10.0] - 2026-12-21
 
 ### Fixed
