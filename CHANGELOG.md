@@ -6,6 +6,7 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Fixed
 
+- **Break dialog came back after "Done!" while the increase offer was open** — With a pending "increase difficulty?" offer the timer stays expired until the offer is answered. When the screen was recreated in that state (font size, system theme or language change), a new exercise was picked and the break dialog appeared again; confirming it counted a second break. An acknowledged break is now remembered until the timer runs again. Unit tests cover both cases.
 - **Dynamic difficulty increase never appeared** — The break counter for the increase offer was read through a state flow nobody subscribed to, so it always read 0 and every break stored 1 again. The threshold (at least 5 breaks) was never reached. The counter is now read from the stored settings. Unit tests cover counting across breaks and the offer at the threshold.
 - **Broken streak still shown as running** — The current streak was only recalculated when a break was recorded, so the statistics and the widget kept showing the old value on days without a break. Both now show 0 days / "No streak" when the last break is older than yesterday. The longest streak and the streak achievements are unchanged. Unit tests cover the new check.
 - **"1 breaks today" / "1 Tage Serie" in the widget** — The widget's break count and streak now use plural resources.
@@ -38,6 +39,8 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ### Build
 
+- **Kotlin plugins 2.4.0 → 2.4.21 (OB-1)** — fixes [GHSA-r937-wjx7-w2jp](https://github.com/advisories/GHSA-r937-wjx7-w2jp) (moderate) in `kotlin-gradle-plugin` (compose + serialization plugins).
+- **Dependency updates (OB-1)** — `compose-bom` 2026.08.00 → 2026.09.00, `core-ktx` 1.19.1, `lifecycle` 2.11.1, `datastore-preferences` 1.3.0, `glance` 1.2.0, `kotlinx-serialization-json` 1.13.0, `mockk` 1.14.13. `compose-bom` 2026.11+ deferred (needs compileSdk 37.1 and drops `ExposedDropdownMenu`); Kotlin 2.5 left for a separate update. `gradle/verification-metadata.xml` updated to match.
 - **Android Gradle Plugin 9.2.1 → 9.5.3** — latest stable AGP (Dependabot only offered 9.3.1).
 - **Gradle wrapper 9.5.0 → 9.9.4** (from Dependabot #51 and #63) and **`androidx.compose:compose-bom` 2026.05.01 → 2026.08.00** (from Dependabot #51).
 - **GitHub Actions** — `actions/checkout` 6.0.3 → 7.0.1, `actions/setup-java` 5.3.0 → 5.7.0, `gradle/actions/setup-gradle` 6.2.0 → 6.3.0 (from Dependabot #50).
