@@ -1,0 +1,11 @@
+v0.10.0
+
+* New compact start screen with a large Start button
+* Work-start reminder fires on time at work start; "Start" opens the app
+* Difficulty increase offer works now
+* Timer no longer stops after the lunch break while the phone is locked
+* Alerts respect Do Not Disturb and the in-app volume
+* Fixed streak, plurals and averages in statistics and widget
+* Back button, landscape and dark theme fixes
+* Confirmation before removing an exercise
+* Maintenance: updated dependencies

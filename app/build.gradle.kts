@@ -32,8 +32,8 @@ android {
         applicationId = "de.mysportsmate.officebreak"
         minSdk = 28
         targetSdk = 36
-        versionCode = 12
-        versionName = "0.9.0"
+        versionCode = 13
+        versionName = "0.10.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "GIT_SHA", "\"${readGitSha()}\"")

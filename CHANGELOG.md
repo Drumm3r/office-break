@@ -4,6 +4,8 @@ All notable changes to Office Break are documented here. Newest on top.
 
 ## [Unreleased]
 
+## [v0.10.0] - 2026-12-21
+
 ### Fixed
 
 - **Break dialog came back after "Done!" while the increase offer was open** — With a pending "increase difficulty?" offer the timer stays expired until the offer is answered. When the screen was recreated in that state (font size, system theme or language change), a new exercise was picked and the break dialog appeared again; confirming it counted a second break. An acknowledged break is now remembered until the timer runs again. Unit tests cover both cases.
